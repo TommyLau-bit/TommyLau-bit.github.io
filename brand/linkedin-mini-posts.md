@@ -632,7 +632,7 @@ Since 15 January 2026, that class shipped straight from America to a user in Hon
 
 #DataCentres #ExportControls #HongKong
 
-Source in the piece: "The chip licence follows the hall's address, and its ceiling is a chip of 2024"; 15 CFR 742.6(b)(10)(iii)(A)(1) as revised 15 January 2026 (Tommy's reading of the rule text), and Nvidia's CFO commentary (26 August 2026).
+Source in the piece: "The chip licence follows the hall's address, and its ceiling is a chip of 2024"; 15 CFR 742.6(b)(10)(iii)(A)(2) as revised 19 November 2026 (Tommy's reading of the rule text; checked against the 19 Nov rule, 28 Nov 2026), and Nvidia's CFO commentary (26 August 2026).
 
 ---
 
