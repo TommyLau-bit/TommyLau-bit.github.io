@@ -937,3 +937,17 @@ But it can slow how fast the halls fill. From now on, read Tenaga's draw figures
 Chapter 1, Johor and Singapore: https://thephysicallayer.fyi/journal/the-queue-not-the-chip/
 
 #DataCentres #Malaysia #ExportControls
+
+---
+
+## 66 · Update: America rations the plug, the six grids' cut-first prices (updates live 17 and 28 Nov 2026; LinkedIn Wed 2 Dec, 11:30, scheduled, verified in the scheduled list 28 Nov; the 17 Nov draft refreshed for SPP's 19 Nov PALS filing)
+
+$25, $100, $200, $250. Those are the prices at which SPP, MISO, New York and New England now propose to cut a data centre's power first.
+
+Between 13 and 19 November all six of America's regional grid operators answered FERC's June order on large loads. Each filed a cheaper plug that can be cut. SPP's PALS drops a load to zero above $25 a megawatt-hour, targeted for 2028. MISO's GRITS, part-firm and part-non-firm for good, cuts above $100, not before 2029. New York cuts above $200 and New England above $250. PJM extended its interim service to every large load and filed one 12-month study a year, though its first cycle would not finish until 2029.
+
+Rules are now written almost everywhere. No data centre runs on one yet. That is the test.
+
+Chapter 2, America rations the plug: https://thephysicallayer.fyi/journal/america-rations-the-plug/
+
+#Grid #DataCentres #EnergyInfrastructure
