@@ -46,8 +46,10 @@ Check each against what changed; fix only what is now wrong or stale.
 - **Power page:** src/data/power.ts (stats, sources), src/data/power-ratings.ts (formulas). Each card quotes the
   pieces; when a piece's number changes, change the card's stat and recheck its rating. Photos and credits in
   src/data/power-photos.ts; journal lead photos in src/data/journal-photos.ts.
-- **Study deck:** study-decks/Study deck - power for AI data centres.md and PDF (tools/deck2pdf.py).
-  Same four parts per chapter, plain words. Never commit study-decks/.
+- **Study deck:** Tommy keeps his own notes on the deck in OneNote (28 Nov 2026), so never hand him a
+  replacement deck. Keep study-decks/Study deck - power for AI data centres.md current as the reference,
+  and give Tommy each change as a rewording of his own notes (old line, new line, per chapter); he pastes
+  his notes in (no OneNote access). Never commit study-decks/.
 - **Email briefs:** ~/Desktop/jobs/research coverage/briefs/ and _SEND. Rebuild a brief when its
   piece's claim, chart or a quoted fact changes, then refresh _SEND.
 - **Scheduled emails:** Gmail in:scheduled. Any email quoting a changed fact or an old brief is fixed
