@@ -921,3 +921,19 @@ The piece covers what a capacity factor is, why a four-hour battery reaches the 
 https://thephysicallayer.fyi/journal/solar-and-batteries/
 
 #Energy #Solar #DataCentres
+
+---
+
+## 65 · Update: Johor and Singapore, the US chip licence rule (update live Sat 28 Nov 2026; LinkedIn Mon 30 Nov, 11:30, scheduled, verified in the scheduled list 28 Nov)
+
+Since 19 November, every top AI chip shipped to Malaysia or Singapore needs an American licence, unless the buyer is headquartered in the United States and the shipment is reported.
+
+The same rule closes the rented-computing route. A data centre anywhere that gives a Chinese-headquartered firm a large volume of computing now needs a licence, and one already doing so has 90 days to get it.
+
+This does not decide which Johor campuses get built. Tenaga's grid still does that: in September, Malaysia's data centres drew 1,493 MW against 6.11 GW connected, about 24 per cent.
+
+But it can slow how fast the halls fill. From now on, read Tenaga's draw figures beside the licence record.
+
+Chapter 1, Johor and Singapore: https://thephysicallayer.fyi/journal/the-queue-not-the-chip/
+
+#DataCentres #Malaysia #ExportControls
