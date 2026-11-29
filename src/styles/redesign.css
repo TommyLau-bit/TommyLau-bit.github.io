@@ -121,3 +121,11 @@ body { font-size: 1.0625rem; line-height: 1.68; }
   .sample { grid-template-columns: 1fr; }
   .sample-when { grid-row: auto; }
 }
+
+/* Reading size on laptop and desktop (Tommy, 29 Nov 2026: article and About text too big).
+   Replaces the 7 Nov 1.35rem, which was set for the old serif. The wider 54rem column stays. */
+@media (min-width: 80rem) {
+  .prose { font-size: 1.15rem; line-height: 1.7; }
+  .article-head h1 { font-size: clamp(2rem, 3.2vw, 2.6rem); }
+  .article-lead { font-size: 1.15rem; }
+}
