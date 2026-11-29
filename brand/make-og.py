@@ -8,8 +8,6 @@ from PIL import Image, ImageChops
 W, H = 1200, 630
 MARGIN, MIN_H = 50, 420
 BG = re.compile(r'<rect width="800" height="600" fill="(url\(#\w+\))"\s*/>')
-# Orange since 29 Nov 2026: covers on the site stay as drawn, the cards are recoloured here.
-RECOLOUR = {'#f59e0b': '#ff6a2b', '#F59E0B': '#ff6a2b', '#b45309': '#c2410c', '#B45309': '#c2410c'}
 VER = re.search(r"OG_VERSION = '([^']+)'", open('src/config.ts').read()).group(1)
 
 def render(svg, w, h):
@@ -42,8 +40,6 @@ for md in sorted(glob.glob('src/content/journal/*.md')):
     if not os.path.exists(path):
         print(f'{pid}: no cover, skipped'); continue
     svg = open(path).read()
-    for old, new in RECOLOUR.items():
-        svg = svg.replace(old, new)
     if not BG.search(svg):
         print(f'{pid}: cover has no 800x600 background rect, skipped'); continue
     vx, vy, vw, vh = frame(content_box(svg))
