@@ -12,7 +12,7 @@ export const SITE = {
   locale: 'en-GB',
 };
 
-export const OG_VERSION = 'v11';
+export const OG_VERSION = 'v12';
 
 // The paid Briefs page (Tommy, 29 Nov 2026). Hidden until late December, after the
 // scheduled job-hunt emails finish (14 Dec). To switch on: set true, and move

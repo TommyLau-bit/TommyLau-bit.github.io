@@ -8,7 +8,7 @@ import cairosvg
 
 SLOGAN = "AI's limit is power."
 TAGLINE = 'POWER FOR AI DATA CENTRES, EXPLAINED PLAINLY'
-A, BLUE = '#f59e0b', '#60a5fa'
+A, BLUE = '#ff6a2b', '#60a5fa'
 FONT = 'font-family="Helvetica Neue,Helvetica,Arial,sans-serif"'
 
 
@@ -38,11 +38,11 @@ def scene(w, h, hz, k, xs, hs, dc_x, text):
     s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">'
     s += ('<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
           f'<stop offset="0" stop-color="#0c0b0a"/><stop offset="{horizon*0.79:.3f}" stop-color="#17120c"/>'
-          f'<stop offset="{horizon:.3f}" stop-color="#3a240a"/><stop offset="{horizon+0.001:.3f}" stop-color="#0b0a09"/>'
+          f'<stop offset="{horizon:.3f}" stop-color="#3d1c0a"/><stop offset="{horizon+0.001:.3f}" stop-color="#0b0a09"/>'
           '<stop offset="1" stop-color="#070706"/></linearGradient>'
           f'<radialGradient id="glow" cx="{(dc_x+30*k)/w:.3f}" cy="{horizon:.3f}" r="0.55">'
-          '<stop offset="0" stop-color="#f59e0b" stop-opacity=".30"/><stop offset=".5" stop-color="#b45309" stop-opacity=".08"/>'
-          '<stop offset="1" stop-color="#b45309" stop-opacity="0"/></radialGradient></defs>')
+          '<stop offset="0" stop-color="#ff6a2b" stop-opacity=".30"/><stop offset=".5" stop-color="#c2410c" stop-opacity=".08"/>'
+          '<stop offset="1" stop-color="#c2410c" stop-opacity="0"/></radialGradient></defs>')
     s += f'<rect width="{w}" height="{h}" fill="url(#sky)"/><rect width="{w}" height="{h}" fill="url(#glow)"/>'
     s += (f'<rect x="{dc_x}" y="{hz-15*k}" width="{66*k}" height="{15*k}" fill="#1a1612" stroke="#2c251c" stroke-width="{k}"/>'
           f'<rect x="{dc_x+16*k}" y="{hz-22*k}" width="{30*k}" height="{7*k}" fill="#1a1612" stroke="#2c251c" stroke-width="{k}"/>')
