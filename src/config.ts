@@ -13,3 +13,10 @@ export const SITE = {
 };
 
 export const OG_VERSION = 'v11';
+
+// The paid Briefs page (Tommy, 29 Nov 2026). Hidden until late December, after the
+// scheduled job-hunt emails finish (14 Dec). To switch on: set true, and move
+// research-build/held-briefs/johor-real-vs-announced-mw.pdf back to public/briefs/.
+// src/pages/_briefs.astro is the page (the underscore keeps Astro from building it):
+// rename it to briefs.astro at the same time.
+export const BRIEFS_LIVE = false;

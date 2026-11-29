@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Commissioned briefs" description="Fixed-price written briefs on grid connection, power supply and tariffs for data-centre and energy projects in Johor and Batam." canonical={`${SITE.url}/briefs/`}>
+  <article class="briefs">
+    <header class="article-head">
+      <p class="crumb"><a href="/">The Physical Layer</a><span aria-hidden="true">/</span>Briefs</p>
+      <h1>Commissioned briefs</h1>
+      <p class="article-lead">Fixed-price written briefs on connection dates, power supply and tariffs for data-centre and energy projects in Johor and Batam, with every number sourced.</p>
+    </header>
+
+    <section aria-labelledby="sched">
+      <h2 id="sched" class="briefs-h">Schedule of briefs, from 1 December 2026</h2>
+      <div class="sched-wrap">
+        <table class="sched">
+          <thead><tr><th scope="col">Brief</th><th scope="col">Scope</th><th scope="col">Delivery</th><th scope="col" class="num">Price (US$)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Constraint note</th><td>One question, 4 to 6 pages</td><td>7 business days</td><td class="num">from 600</td></tr>
+            <tr><th scope="row">Note and data pack</th><td>Adds a project register and simple model</td><td>10 business days</td><td class="num">from 1,200</td></tr>
+            <tr><th scope="row">Power brief</th><td>One or two markets, one decision</td><td>15 to 20 business days</td><td class="num">from 2,500</td></tr>
+            <tr><th scope="row">Monthly briefing</th><td>What changed in your market</td><td>Monthly</td><td class="num">from 400 a month</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="briefs-sub">Larger studies quoted. Quotes in your currency on request.</p>
+    </section>
+
+    <section aria-labelledby="sample">
+      <h2 id="sample" class="briefs-h">Sample</h2>
+      <a class="sample" href="/briefs/johor-real-vs-announced-mw.pdf">
+        <span class="sample-when">Dec 2026</span>
+        <span class="sample-t">Real vs announced MW in Johor: what is live, what has power, and when</span>
+        <span class="sample-d">PDF, 7 pages, public sources only</span>
+      </a>
+    </section>
+
+    <section aria-labelledby="ask">
+      <h2 id="ask" class="briefs-h">To commission a brief</h2>
+      <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the question and the date you need it by.</p>
+      <p class="briefs-sub">Briefs cover physical power infrastructure, capacity and dates from public sources. Not investment advice: no view on any company's shares, valuation or share price.</p>
+    </section>
+  </article>
+</Base>

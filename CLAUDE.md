@@ -139,8 +139,8 @@ Start here was removed and `/start/` redirects to `/`.
 
 **Investor first, on every page** (Tommy, 30 Oct 2026). A visitor finds what
 they came for at once: lists and tables before decoration, counts at the top,
-no thumbnails in lists, no "In plain English" boxes on index pages (pieces keep
-theirs), jump links where a page is long. Research opens on the book's morning
+no thumbnails in lists, no "In plain English" boxes on index pages (pieces show the summary as the
+lead paragraph under the title since the 29 Nov 2026 redesign), jump links where a page is long. Research opens on the book's morning
 sheet; each deep piece shows "For investors" jump links under its summary.
 Keep new pages to this standard.
 

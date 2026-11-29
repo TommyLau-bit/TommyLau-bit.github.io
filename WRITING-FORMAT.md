@@ -123,7 +123,7 @@ tags: ["power", "data-centres", "800VDC"]
 |---|---|
 | `title` | Sentence case, never title case. A claim or a plain question, 8 to 16 words. May be two sentences. Must be understandable by someone who has never read the site. If the piece is about one company or project, the title names it. |
 | `date` | The real moment the piece goes live, as `YYYY-MM-DDTHH:MM:SS+08:00` in Singapore time. Set it when you publish, never a planned, back-dated or future date. The full time keeps pieces published on the same day in order. The checker fails any date in the future. |
-| `summary` | Two or three sentences, plain English, zero jargon. **The hardest-working field on the site**: it renders in the "In plain English" box at the top of the piece, on the home-page card, as the meta description, and as the LinkedIn card subtitle. Write it last, after the piece exists. |
+| `summary` | Two or three sentences, plain English, zero jargon. **The hardest-working field on the site**: it renders as the lead paragraph under the title (the "In plain English" box until the 29 Nov 2026 redesign), on the home-page card, as the meta description, and as the LinkedIn card subtitle. Write it last, after the piece exists. |
 | `category` | `Explainer`, `Analysis` or `Note`. Shown on the card and on the social image. |
 | `cover` | `/covers/<slug>.svg`. Effectively required: it is also the social card, on its own. See §7. |
 | `tags` | Two to four, lowercase, kebab-case. Reuse existing ones where they fit: `power`, `data-centres`, `cooling`, `networking`, `memory`, `the-stack`, `grid`, `explainer`. |

@@ -32,11 +32,12 @@ const photo = JOURNAL_PHOTOS[p.id];
 <Base title={p.data.title} description={p.data.summary} type="article" canonical={`${SITE.url}/journal/${p.id}/`} image={`/og/${p.id}-${OG_VERSION}.png`}>
   <article>
     <header class="article-head">
-      {ch && <p class="chapter-kick"><a href={`/#${p.id}`}>Chapter {ch.n} of {CHAPTERS.length}</a> · {ch.name}</p>}
+      <p class="crumb"><a href="/">Journal</a><span aria-hidden="true">/</span>{ch ? <><a href={`/#${p.id}`}>Chapter {ch.n} of {CHAPTERS.length}</a><span aria-hidden="true">/</span>{ch.name}</> : 'Other'}</p>
       <h1>{p.data.title}</h1>
-      <div class="meta">
-        <span>{SITE.author}</span><span>·</span>
-        <span>{readingTime(p.body ?? '')} min read</span>
+      <p class="article-lead">{p.data.summary}</p>
+      <div class="byline">
+        <span class="byline-who"><span class="byline-k">By</span> {SITE.author}</span>
+        <span class="byline-time"><span class="byline-k">Reading time</span> {readingTime(p.body ?? '')} min</span>
       </div>
       {photo && (
         <figure class="lead-photo">
@@ -44,13 +45,9 @@ const photo = JOURNAL_PHOTOS[p.id];
           <figcaption>{photo.caption}. Photo: <a href={photo.page} rel="noopener">{photo.credit}</a>, {LICENCE_URL[photo.licence] && <a href={LICENCE_URL[photo.licence]} rel="noopener license">{photo.licence}</a>}{LICENCE_URL[photo.licence] ? ', resized' : photo.licence}</figcaption>
         </figure>
       )}
-      <aside class="plain">
-        <p class="label">In plain English</p>
-        <p>{p.data.summary}</p>
-      </aside>
       {questions.length > 0 && (
         <nav class="depth-contents" aria-label="In this piece">
-          <p class="depth-contents-label">In this piece</p>
+          <p class="depth-contents-label">Contents</p>
           <ol>{questions.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
         </nav>
       )}
