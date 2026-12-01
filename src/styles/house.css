@@ -132,3 +132,13 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
 .bx-rec, .bx-step-n { background: var(--accent-ink); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .site-head :focus-visible, .site-bar :focus-visible, .bx-hero :focus-visible, .bx-end :focus-visible { outline-color: #ff6a2b; }
+
+/* chapter top: dates in the byline and a three-line bottom line (1 Dec, after Epoch AI and Ember) */
+.bottom-line { margin: 1.6rem 0 0.5rem; padding: 1.1rem 1.3rem 1rem; background: var(--bg-elev); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font-family: var(--sans); }
+.bottom-line-k { margin: 0 0 0.5rem; font-family: var(--mono); font-size: 0.75rem; color: var(--accent-ink); }
+.bottom-line ol { margin: 0; padding: 0; list-style: none; counter-reset: bl; display: grid; gap: 0.45rem; }
+.bottom-line li { counter-increment: bl; position: relative; padding-left: 1.9rem; font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
+.bottom-line li::before { content: counter(bl, decimal-leading-zero); position: absolute; left: 0; top: 0.1rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+/* linked sources at the foot of each chapter (1 Dec): visible as links, quiet in colour */
+.prose p.sources a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+@media (hover: hover) { .prose p.sources a:hover { color: var(--accent-ink); text-decoration-color: var(--accent-ink); } }

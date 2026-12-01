@@ -6,6 +6,7 @@ import { readingTime } from '../../utils';
 import { claimOf, claimsHomedAt } from '../../data/claims';
 import { layerOf, chapterOf, CHAPTERS } from '../../data/stack';
 import { JOURNAL_PHOTOS, LICENCE_URL } from '../../data/journal-photos';
+import { BOTTOM_LINES } from '../../data/bottom-lines';
 export async function getStaticPaths() {
   // drafts render in `astro dev` only, so a draft can be read before it publishes; never in a build
   const posts = await getCollection('journal', ({ data }) => !data.draft || import.meta.env.DEV);
@@ -28,6 +29,7 @@ const claim = isHome ? undefined : claimOf(p.id);
 const layer = layerOf(p.id);
 const ch = chapterOf(p.id);
 const photo = JOURNAL_PHOTOS[p.id];
+const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={p.data.title} description={p.data.summary} type="article" canonical={`${SITE.url}/journal/${p.id}/`} image={`/og/${p.id}-${OG_VERSION}.png`}>
   <article>
@@ -37,8 +39,16 @@ const photo = JOURNAL_PHOTOS[p.id];
       <p class="article-lead">{p.data.summary}</p>
       <div class="byline">
         <span class="byline-who"><span class="byline-k">By</span> {SITE.author}</span>
+        <span class="byline-date"><span class="byline-k">Published</span> <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time></span>
+        {p.data.updated && <span class="byline-date"><span class="byline-k">Updated</span> <time datetime={p.data.updated.toISOString().slice(0, 10)}>{fmtDate(p.data.updated)}</time></span>}
         <span class="byline-time"><span class="byline-k">Reading time</span> {readingTime(p.body ?? '')} min</span>
       </div>
+      {BOTTOM_LINES[p.id] && (
+        <aside class="bottom-line" aria-label="The bottom line">
+          <p class="bottom-line-k">The bottom line</p>
+          <ol>{BOTTOM_LINES[p.id].map((t) => <li>{t}</li>)}</ol>
+        </aside>
+      )}
       {photo && (
         <figure class="lead-photo">
           <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} decoding="async" style={photo.pos ? `--pos: ${photo.pos}` : undefined} />

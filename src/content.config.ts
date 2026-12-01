@@ -5,6 +5,7 @@ const journal = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),       // last substantive revision, shown as "Updated" (1 Dec 2026)
     summary: z.string(),                       // plain-English one-liner
     category: z.string().default('Explainer'),
     shortLabel: z.string().optional(),   // 1-3 words, shown huge on the social card so it reads at thumbnail size // small label under the card, e.g. Explainer · Note · Analysis

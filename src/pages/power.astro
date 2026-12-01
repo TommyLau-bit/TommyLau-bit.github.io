@@ -45,6 +45,9 @@ const srcDate = (d?: string, name?: string) => {
   if (name && name.includes(txt)) return undefined;
   return /^\s*\(read\)\s*$/.test(rest) ? `read ${txt}` : txt + rest;
 };
+// bump when src/data/power.ts or power-ratings.ts changes a figure or band
+const SCORECARD_UPDATED = '2026-11-17';
+const fmtUpdated = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const rank = (x: Grade) => ({ '∞': 0, A: 1, B: 2, C: 3, D: 4, E: 5, '?': 9 } as Record<string, number>)[x] ?? 9;
 const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi' : x === 'D' || x === 'E' ? 'is-lo' : x === '?' ? 'is-na' : '');
 ---
@@ -99,7 +102,9 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
         ))}
       </table>
     </div>
-    <p class="sc-note">Each grade reads one sourced number: hover or tap a grade to see it, or <a href="#formulas">see the bands and every source</a>. &infin; on Stamina means it needs no fuel. There is no overall grade: the ratings measure different things. Tap a column to sort; tap a name to see its card. The grid itself is the benchmark and carries no grades.</p>
+    <p class="sc-note">Each grade reads one sourced number: hover or tap a grade to see it, or read <a href="#formulas">how we grade, with every source</a>. &infin; on Stamina means it needs no fuel. There is no overall grade: the ratings measure different things. Tap a column to sort; tap a name to see its card. The grid itself is the benchmark and carries no grades.</p>
+    <p class="sc-meta"><span>Grades last changed {fmtUpdated(SCORECARD_UPDATED)}</span><a href="/power-scorecard.csv" download>Download the data (CSV)</a></p>
+    <p class="sc-cite">Cite as: The Physical Layer, "Every way to power an AI data centre: the scorecard", thephysicallayer.fyi/power/, {fmtUpdated(SCORECARD_UPDATED)}.</p>
     <dl class="pw-key">
       {RATINGS.map((R) => <div><dt>{R.name}</dt><dd>{R.hint}</dd></div>)}
     </dl>
@@ -174,7 +179,7 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
   ))}
 
   <details class="pw-how" id="formulas">
-    <summary>How the grades are worked out</summary>
+    <summary>How we grade</summary>
     <p>Each grade reads one sourced number and nothing else, through the bands below; a range uses its middle. A number that could not be found in a primary source grades ?, and a machine that needs no fuel grades ∞ on Stamina. There is no overall grade: the ratings measure different things, and the role on each card says what it is for.</p>
     <table class="pw-ftable pw-bands">
       <thead><tr><th scope="col">Rating</th><th scope="col">Reads</th>{GRADES.map((G) => <th scope="col">{G} <small>{GRADE_WORD[G]}</small></th>)}</tr></thead>
@@ -365,6 +370,9 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
   .sc-fig { display: inline-block; max-width: 7.5rem; margin-left: 0.45rem; white-space: normal; font-family: var(--mono); font-size: 0.66rem; line-height: 1.25; color: var(--ink-3); vertical-align: middle; }
   .sc-note { margin: 0.8rem 0 0; font-size: 0.82rem; color: var(--ink-3); max-width: 46rem; line-height: 1.5; }
   .sc-note a { color: var(--accent-ink); }
+  .sc-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: 0.9rem 0 0; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+  .sc-meta a { color: var(--accent-ink); font-weight: 500; }
+  .sc-cite { margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--ink-3); max-width: 46rem; }
   .sc-updated { margin: 0.3rem 0 0; font-family: var(--mono); font-size: 0.68rem; color: var(--ink-3); letter-spacing: 0.04em; }
   @media (max-width: 560px) { .sc-fig { display: none; } .sc-table { min-width: 0; } .sc-table .sc-name { min-width: 8.5rem; } .sc-table th, .sc-table td { padding: 0.45rem 0.4rem; } }
 
