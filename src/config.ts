@@ -14,8 +14,8 @@ export const SITE = {
 
 export const OG_VERSION = 'v12';
 
-// The paid Briefs page (Tommy, 29 Nov 2026). LIVE from Tue 1 Dec 2026 on his word: journal-first home page,
-// one Briefs item in the menu, one price line (no price table). To hide again: set false. Since 30 Nov the page
+// The paid Briefs page (Tommy, 29 Nov 2026). Live 1 Dec 2026, taken OFF the same day on his word (fixes first, after his take-home).
+// When back on: journal-first home page, one Briefs item in the menu, one price line. Rename _briefs.astro to briefs.astro
+// and move research-build/briefs-offline/ back to public/briefs/. Since 30 Nov the page
 // links the free notes at /briefs/kulai/ and /briefs/johor/ (old 7-page PDF retired).
-// src/pages/briefs.astro is the page; the notes are static files in public/briefs/kulai/ and public/briefs/johor/.
-export const BRIEFS_LIVE = true;
+export const BRIEFS_LIVE = false;
