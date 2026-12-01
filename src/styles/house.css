@@ -57,7 +57,7 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
   .bx-toc { margin: 0; padding: 0; list-style: none; counter-reset: t; }
   .bx-toc li { counter-increment: t; position: relative; padding: 0.7rem 0 0.7rem 2.6rem; border-top: 1px solid var(--rule); color: var(--ink-2); line-height: 1.5; }
   .bx-toc li:last-child { border-bottom: 1px solid var(--rule); }
-  .bx-toc li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 0.75rem; font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
+  .bx-toc li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 0.75rem; font-family: var(--mono); font-size: 0.8rem; color: var(--accent-ink); }
   .bx-toc b { color: var(--ink); font-weight: 600; }
   .bx-spec { background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.5rem; position: sticky; top: 5rem; }
   .bx-spec-k { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-3); margin: 0 0 0.6rem; }
@@ -66,7 +66,7 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
   .bx-spec dt { font-weight: 600; font-size: 0.92rem; }
   .bx-spec dd { margin: 0.15rem 0 0; color: var(--ink-2); font-size: 0.9rem; line-height: 1.5; }
   .bx-spec-link { display: block; margin-top: 1rem; padding: 0.7rem; text-align: center; border: 1px solid var(--rule); border-radius: 4px; font-weight: 600; font-size: 0.92rem; text-decoration: none; color: var(--ink); }
-  @media (hover: hover) { .bx-spec-link:hover { border-color: var(--accent); color: var(--accent); } }
+  @media (hover: hover) { .bx-spec-link:hover { border-color: var(--accent); color: var(--accent-ink); } }
 
   .bx-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
   .bx-tier { position: relative; border: 1px solid var(--rule); border-radius: 6px; padding: 1.6rem 1.5rem 1.3rem; background: var(--bg); }
@@ -76,7 +76,7 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
   .bx-price span { display: block; font-size: 0.85rem; font-weight: 400; color: var(--ink-3); letter-spacing: 0; }
   .bx-tier ul { margin: 0; padding: 0; list-style: none; }
   .bx-tier li { padding: 0.55rem 0 0.55rem 1.4rem; border-top: 1px solid var(--rule); font-size: 0.93rem; color: var(--ink-2); position: relative; }
-  .bx-tier li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .bx-tier li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 700; }
   .bx-note { color: var(--ink-3); font-size: 0.92rem; margin: 1.5rem 0 0; max-width: 46rem; }
 
   .bx-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -85,7 +85,7 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
 
   .bx-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .bx-notecard { display: flex; flex-direction: column; gap: 0.6rem; border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem; text-decoration: none; color: var(--ink); background: var(--bg); transition: border-color .2s, transform .2s; }
-  .bx-note-k { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
+  .bx-note-k { font-family: var(--mono); font-size: 0.75rem; color: var(--accent-ink); }
   .bx-note-t { font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
   .bx-note-d { margin-top: auto; font-size: 0.88rem; color: var(--ink-3); }
   @media (hover: hover) { .bx-notecard:hover { border-color: var(--accent); transform: translateY(-2px); } }
@@ -94,7 +94,7 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
   .bx-faq details:last-of-type { border-bottom: 1px solid var(--rule); }
   .bx-faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
   .bx-faq summary::-webkit-details-marker { display: none; }
-  .bx-faq summary::after { content: "+"; color: var(--accent); font-family: var(--mono); font-size: 1.1rem; }
+  .bx-faq summary::after { content: "+"; color: var(--accent-ink); font-family: var(--mono); font-size: 1.1rem; }
   .bx-faq details[open] summary::after { content: "−"; }
   .bx-faq details p { color: var(--ink-2); margin: 0.6rem 0 0; font-size: 0.96rem; }
 
@@ -124,3 +124,11 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
 .bx-cols .bx-p { margin: 0; }
 .btn--line { color: var(--night-ink); }
 @media (max-width: 860px) { .bx-cols { grid-template-columns: 1fr; gap: 1rem; } }
+
+/* readability, 1 Dec (site audit): orange TEXT on light backgrounds uses the darker
+   --accent-ink (5.4:1 on white); the bright #ff6a2b stays on the dark bands. */
+.bx-label { color: var(--accent-ink); }
+.bx-hero .bx-label, .bx-hero .bx-kick, .bx-end .bx-label { color: #ff6a2b; }
+.bx-rec, .bx-step-n { background: var(--accent-ink); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.site-head :focus-visible, .site-bar :focus-visible, .bx-hero :focus-visible, .bx-end :focus-visible { outline-color: #ff6a2b; }

@@ -118,6 +118,10 @@ const isStub = (page) => {
 export default defineConfig({
   site: SITE.url,
   redirects: REDIRECTS,
-  integrations: [sitemap({ filter: (page) => !page.includes('/topics/') && !isStub(page) })],
+  integrations: [sitemap({
+    filter: (page) => !page.includes('/topics/') && !isStub(page),
+    // the Briefs note pages are static files in public/, so list them by hand
+    customPages: ['kulai', 'johor', 'sample'].map((p) => `${SITE.url}/briefs/${p}/`),
+  })],
   markdown: { shikiConfig: { theme: 'github-light' } },
 });
