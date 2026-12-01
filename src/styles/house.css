@@ -180,9 +180,11 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
 .signup-f input[type=email] { flex: 1 1 14rem; min-width: 0; font: inherit; font-size: 0.95rem; padding: 0.55rem 0.7rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--ink); }
 .signup-f input[type=email]:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
 .signup-frame { display: block; width: 100%; max-width: 30rem; height: 150px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; margin: 0.4rem 0 0; }
+/* Light mode (1 Dec): Substack's embed is white; multiply blends its white into our cream so the box matches the page. Dark mode overrides this below. */
+.signup-frame { mix-blend-mode: multiply; }
 .signup-p { margin: 0.7rem 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); }
 .signup-p a { color: inherit; }
 
 /* Sign-up box in dark mode (1 Dec): Substack's embed is always white, so it is flipped to dark; the orange button keeps its hue. */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .signup-frame { filter: invert(0.92) hue-rotate(180deg); border-color: #2a2f36; } }
-:root[data-theme="dark"] .signup-frame { filter: invert(0.92) hue-rotate(180deg); border-color: #2a2f36; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .signup-frame { filter: invert(0.92) hue-rotate(180deg); border-color: #2a2f36; mix-blend-mode: normal; } }
+:root[data-theme="dark"] .signup-frame { filter: invert(0.92) hue-rotate(180deg); border-color: #2a2f36; mix-blend-mode: normal; }
