@@ -14,9 +14,8 @@ export const SITE = {
 
 export const OG_VERSION = 'v12';
 
-// The paid Briefs page (Tommy, 29 Nov 2026). Hidden until late December, after the
-// scheduled job-hunt emails finish (14 Dec). To switch on: set true, and move
-// research-build/held-briefs/johor-real-vs-announced-mw.pdf back to public/briefs/.
-// src/pages/_briefs.astro is the page (the underscore keeps Astro from building it):
-// rename it to briefs.astro at the same time.
-export const BRIEFS_LIVE = false;
+// The paid Briefs page (Tommy, 29 Nov 2026). LIVE from Tue 1 Dec 2026 on his word: journal-first home page,
+// one Briefs item in the menu, one price line (no price table). To hide again: set false. Since 30 Nov the page
+// links the free notes at /briefs/kulai/ and /briefs/johor/ (old 7-page PDF retired).
+// src/pages/briefs.astro is the page; the notes are static files in public/briefs/kulai/ and public/briefs/johor/.
+export const BRIEFS_LIVE = true;
