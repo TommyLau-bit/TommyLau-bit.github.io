@@ -24,4 +24,4 @@ export const BRIEFS_LIVE = true;
 // has created the account himself and said yes. Account created by Tommy 1 Dec 2026 (buttondown.com/thephysicallayer, business email).
 // The privacy page shows its sign-up section only while live is true.
 // 1 Dec 2026: moved to Substack (free), thephysicallayerfyi.substack.com. Buttondown no longer used.
-export const SIGNUP: { live: boolean; pub: string; mode: 'form' | 'link' } = { live: true, pub: 'thephysicallayerfyi', mode: 'link' };
+export const SIGNUP = { live: true, pub: 'thephysicallayerfyi' };

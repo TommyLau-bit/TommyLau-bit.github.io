@@ -179,5 +179,6 @@ body:has(.bx) .site-head .wrap, body:has(.bx) .site-bar .wrap, body:has(.bx) .si
 .signup-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .signup-f input[type=email] { flex: 1 1 14rem; min-width: 0; font: inherit; font-size: 0.95rem; padding: 0.55rem 0.7rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--ink); }
 .signup-f input[type=email]:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.signup-frame { display: block; width: 100%; max-width: 30rem; height: 150px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; margin: 0.4rem 0 0; }
 .signup-p { margin: 0.7rem 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); }
 .signup-p a { color: inherit; }

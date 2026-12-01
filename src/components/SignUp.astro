@@ -1,27 +1,20 @@
 ---
-// One plain sign-up line (no pop-ups, no iframe, no third-party script on our pages). Shown only when SIGNUP.live, or ?preview in dev.
-// Newsletter moved from Buttondown to Substack 1 Dec 2026 (Tommy: free, and where the peers are).
-// mode 'form': our own form posts to Substack's unofficial endpoint. TESTED 1 Dec 2026 and FAILED: no subscriber created,
-// Substack redirects with the address in its URL (?email=) and the reader must still press Subscribe there. Do not use.
-// mode 'link': a button to the Substack subscribe page; the reader types the address there.
+// Email sign-up, shown at the end of each chapter, on /journal/ and on the home page.
+// 1 Dec 2026, Tommy: the button to Substack's page took four screens ("Spread the word", "Maybe later",
+// then Substack's home), too confusing. Now Substack's own embedded box sits on our page: type the email,
+// press Subscribe, a tick appears, and Substack sends one "Confirm subscription" email.
+// sandbox without allow-popups stops the box opening Substack's onboarding in a new tab (tested 1 Dec:
+// the subscription still goes through). Logo hidden in Substack's embed settings, so the box is about 150px.
+// Earlier versions: research-build/.SignUp_buttondown_1dec.astro, .SignUp_button_1dec.astro.
 import { SIGNUP } from '../config';
-interface Props { force?: boolean; mode?: 'form' | 'link' }
-const { force = false, mode = SIGNUP.mode } = Astro.props;
-const base = `https://${SIGNUP.pub}.substack.com`;
+interface Props { force?: boolean }
+const { force = false } = Astro.props;
 ---
 {(SIGNUP.live || force) && (
   <aside class="signup" aria-label="Email sign-up">
     <p class="signup-h">New chapters by email</p>
-    <p class="signup-d">One email when a chapter is published or substantially updated. Nothing else, and one click to leave.</p>
-    {mode === 'form' ? (
-      <form class="signup-f" action={`${base}/api/v1/free?nojs=true`} method="post" target="_blank">
-        <label class="signup-l" for="signup-email">Email address</label>
-        <input id="signup-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
-        <button type="submit" class="btn btn--solid">Sign up</button>
-      </form>
-    ) : (
-      <p class="signup-f"><a class="btn btn--solid" href={`${base}/subscribe`} rel="noopener">Subscribe free on Substack</a></p>
-    )}
-    <p class="signup-p">Sent with Substack. <a href="/privacy/">How we handle your email</a>.</p>
+    <p class="signup-d">One email when a chapter is published or substantially updated. Nothing else.</p>
+    <iframe class="signup-frame" src={`https://${SIGNUP.pub}.substack.com/embed`} title="Sign up for new chapters by email" loading="lazy" sandbox="allow-forms allow-scripts allow-same-origin" scrolling="no"></iframe>
+    <p class="signup-p">Sent with Substack. One click confirms, one click leaves. <a href="/privacy/">How we handle your email</a>.</p>
   </aside>
 )}

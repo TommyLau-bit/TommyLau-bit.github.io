@@ -1,0 +1,18 @@
+---
+// Thank-you page after the request form (FormSubmit sends readers back here).
+import Base from '../../../../layouts/Base.astro';
+import { SITE } from '../../../../config';
+---
+<Base title="Request received" description="Your brief request has reached us." canonical={`${SITE.url}/briefs/request/thanks/`}>
+  <article class="prose rq-thanks">
+    <p class="crumb"><a href="/briefs/">Briefs</a><span aria-hidden="true">/</span>Request received</p>
+    <h1>Thank you. Your request has reached us.</h1>
+    <p>Within one working day we reply by email with a one-page scope, a delivery date and a fixed price. Nothing is owed until you agree to it.</p>
+    <p>If it does not arrive, check your spam folder or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <p class="bx-btns"><a class="btn btn--line" href="/briefs/sample/">See a sample page</a><a class="btn btn--line" href="/journal/">Read the journal</a></p>
+  </article>
+</Base>
+<style is:global>
+  .rq-thanks { max-width: 42rem; margin: 0 auto; padding: 3rem 0; font-family: var(--sans); }
+  .rq-thanks h1 { margin: 0.3rem 0 1rem; }
+</style>

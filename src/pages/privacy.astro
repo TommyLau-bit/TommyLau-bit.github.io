@@ -12,22 +12,23 @@ const showSignup = SIGNUP.live || import.meta.env.PUBLIC_SIGNUP_PREVIEW === '1';
     <p class="privacy-date">Last updated 1 December 2026</p>
 
     <h2>The short version</h2>
-    <p>We collect almost nothing. This site has no analytics, no advertising, no tracking cookies and no third-party scripts. The only personal data we hold is what you choose to send us by email{showSignup && ' or give to the email sign-up'}.</p>
+    <p>We collect almost nothing. This site has no analytics, no advertising, no tracking cookies of our own. Two outside services are involved: Substack, which runs the email sign-up box, and FormSubmit, which forwards the brief request form to our inbox. The only personal data we hold is what you choose to send us.</p>
 
     <h2>Reading the site</h2>
     <ul>
       <li>The site is hosted on GitHub Pages. GitHub records the IP addresses of visitors for security, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">its own privacy statement</a>. We do not see or use those records.</li>
-      <li>The fonts are served from this site, so reading a page contacts no one but GitHub Pages.</li>
+      <li>The fonts are served from this site. Pages with the email sign-up box also load that box from Substack, which may set its own cookies under <a href="https://substack.com/privacy" rel="noopener">its privacy policy</a>.</li>
       <li>If you switch between light and dark, your browser remembers the choice in its own local storage. It never leaves your device.</li>
     </ul>
 
     <h2>Emailing us</h2>
     <p>If you write to {SITE.email}, we keep your email and any details in it so we can reply. If you commission a brief, we also keep what we need to scope the work, invoice it and keep business records as the law requires. We do not sell, rent or share your details, and we never add anyone to a mailing list they did not sign up for themselves.</p>
+    <p>The brief request form on <a href="/briefs/request/">/briefs/request/</a> sends your answers to our inbox through FormSubmit (formsubmit.co), which passes them on and keeps a copy for up to 30 days. We use them only to scope and price your brief.</p>
     <p>Please do not send anything confidential: our briefs use public sources only.</p>
 
     {showSignup && <>
     <h2>The email sign-up</h2>
-    <p>If you sign up for new chapters by email, your address goes to Substack, the service that sends the emails, and is held under <a href="https://substack.com/privacy" rel="noopener">its privacy policy</a>. Nothing from Substack loads on this site until you press the button. We use it only to send new or substantially updated chapters. Every email has a one-click unsubscribe link, and you can also ask us to remove you.</p>
+    <p>If you sign up for new chapters by email, your address goes to Substack, the service that sends the emails, and is held under <a href="https://substack.com/privacy" rel="noopener">its privacy policy</a>. Substack sends one email to confirm it is you. We use it only to send new or substantially updated chapters. Every email has a one-click unsubscribe link, and you can also ask us to remove you.</p>
     </>}
 
     <h2>Your rights</h2>
