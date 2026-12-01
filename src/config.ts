@@ -18,3 +18,9 @@ export const OG_VERSION = 'v12';
 // and "put this live"). Journal-first home page; Briefs in the menu. Page: src/pages/briefs.astro; notes and sample
 // page: public/briefs/. To hide: set false, rename to _briefs.astro, move public/briefs to research-build/briefs-offline.
 export const BRIEFS_LIVE = true;
+
+// Email sign-up (built 1 Dec 2026, held). One plain line at the end of each chapter and on /journal/; no pop-ups.
+// Service: Buttondown (free to 100 subscribers, then about US$9 a month; check at sign-up). Goes live only when Tommy
+// has created the account himself and said yes. Account created by Tommy 1 Dec 2026 (buttondown.com/thephysicallayer, business email).
+// The privacy page shows its sign-up section only while live is true.
+export const SIGNUP = { live: true, list: 'thephysicallayer' };

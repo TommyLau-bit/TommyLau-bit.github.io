@@ -1,0 +1,18 @@
+---
+// One plain sign-up line (no pop-ups, no tracking pixels on our side). Shown only when SIGNUP.live, or ?preview in dev.
+import { SIGNUP } from '../config';
+interface Props { force?: boolean }
+const { force = false } = Astro.props;
+---
+{(SIGNUP.live || force) && (
+  <aside class="signup" aria-label="Email sign-up">
+    <p class="signup-h">New chapters by email</p>
+    <p class="signup-d">One email when a chapter is published or substantially updated. Nothing else, and one click to leave.</p>
+    <form class="signup-f" action={`https://buttondown.com/api/emails/embed-subscribe/${SIGNUP.list}`} method="post" target="_blank">
+      <label class="signup-l" for="signup-email">Email address</label>
+      <input id="signup-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+      <button type="submit" class="btn btn--solid">Sign up</button>
+    </form>
+    <p class="signup-p">Sent with Buttondown. <a href="/privacy/">How we handle your email</a>.</p>
+  </aside>
+)}

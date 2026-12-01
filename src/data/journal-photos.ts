@@ -20,7 +20,7 @@ export type Photo = { src: string; alt: string; caption: string; credit: string;
 
 export const JOURNAL_PHOTOS: Record<string, Photo> = {
   'the-queue-not-the-chip': {
-    src: '/journal-photos/the-queue-not-the-chip.jpg',
+    src: '/journal-photos/the-queue-not-the-chip.webp',
     alt: 'A long road causeway crossing a strait from a city on the near shore to tower blocks on the far shore, with an I love Johor sign in the corner.',
     caption: 'The Johor-Singapore Causeway from the Johor side in August 2024, with Singapore across the strait',
     credit: 'ZKang123', licence: 'CC BY-SA 4.0',
@@ -28,7 +28,7 @@ export const JOURNAL_PHOTOS: Record<string, Photo> = {
     w: 900, h: 675, pos: '50% 75%',
   },
   'america-rations-the-plug': {
-    src: '/journal-photos/america-rations-the-plug.jpg',
+    src: '/journal-photos/america-rations-the-plug.webp',
     alt: 'A grid dispatcher on the phone at a desk of screens, beneath a wall display of a load curve and a map of Texas.',
     caption: "A dispatcher in the control room of ERCOT, Texas's grid operator, in 2012",
     credit: 'Dpysh w', licence: 'CC BY 3.0',
@@ -36,7 +36,7 @@ export const JOURNAL_PHOTOS: Record<string, Photo> = {
     w: 900, h: 599, pos: '50% 60%',
   },
   'building-your-own-power': {
-    src: '/journal-photos/building-your-own-power.jpg',
+    src: '/journal-photos/building-your-own-power.webp',
     alt: 'The core of a GE gas turbine on a maintenance stand at a gas plant, with a crane, an air intake and exhaust stacks behind it.',
     caption: 'The core of a GE LMS100 gas turbine on a maintenance stand at a gas plant, in 2017',
     credit: 'Hotdiggity46290', licence: 'CC BY-SA 4.0',
@@ -44,7 +44,7 @@ export const JOURNAL_PHOTOS: Record<string, Photo> = {
     w: 900, h: 675, pos: '50% 65%',
   },
   'nuclear-for-ai': {
-    src: '/journal-photos/nuclear-for-ai.jpg',
+    src: '/journal-photos/nuclear-for-ai.webp',
     alt: 'Four cooling towers beside a river, steam rising from the two nearest, with the reactor buildings between them.',
     caption: 'Crane, formerly Three Mile Island, in March 2019, months before Unit 1 shut; the steaming towers are Unit 1, the idle ones Unit 2',
     credit: 'Constellation Energy', licence: 'CC BY-SA 4.0',
@@ -52,7 +52,7 @@ export const JOURNAL_PHOTOS: Record<string, Photo> = {
     w: 900, h: 600, pos: '50% 55%',
   },
   'microreactors': {
-    src: '/journal-photos/microreactors.jpg',
+    src: '/journal-photos/microreactors.webp',
     alt: 'Rows of tall white gas centrifuges standing in a long, dark hall.',
     caption: "Gas centrifuges at the government's enrichment plant at Piketon, Ohio, in 1984; Centrus runs America's one HALEU line at Piketon today",
     credit: 'US Department of Energy', licence: 'Public domain',
@@ -60,7 +60,7 @@ export const JOURNAL_PHOTOS: Record<string, Photo> = {
     w: 900, h: 720, pos: '50% 45%',
   },
   'the-equipment-queue': {
-    src: '/journal-photos/the-equipment-queue.jpg',
+    src: '/journal-photos/the-equipment-queue.webp',
     alt: 'A large high-voltage transformer in a substation, with insulators and lines above it.',
     caption: 'A large high-voltage transformer in a substation, the machine at the front of the equipment queue',
     credit: 'Novoklimov', licence: 'CC0',
@@ -68,7 +68,7 @@ export const JOURNAL_PHOTOS: Record<string, Photo> = {
     w: 900, h: 675,
   },
   'solar-and-batteries': {
-    src: '/journal-photos/solar-and-batteries.jpg',
+    src: '/journal-photos/solar-and-batteries.webp',
     alt: 'Rows of solar panels stretching across a valley under a cloudy sky.',
     caption: 'Topaz Solar Farm in California, a utility-scale solar park of the kind the piece is about',
     credit: 'Sarah Swenty, US Fish and Wildlife Service', licence: 'Public domain',

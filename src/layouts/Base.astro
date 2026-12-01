@@ -3,8 +3,11 @@ import '../styles/global.css';
 import '../styles/redesign.css';
 import '../styles/house.css';
 import { SITE, BRIEFS_LIVE } from '../config';
-interface Props { title?: string; description?: string; canonical?: string; type?: 'website' | 'article'; wide?: boolean; image?: string; }
-const { title, description = SITE.description, canonical, type = 'website', wide = false, image = '/og-horizon-2.png' } = Astro.props;
+interface Props { title?: string; description?: string; canonical?: string; type?: 'website' | 'article'; wide?: boolean; image?: string; schema?: Record<string, unknown>; }
+const { title, description = SITE.description, canonical, type = 'website', wide = false, image = '/og-horizon-2.png', schema } = Astro.props;
+// Structured data for search engines (schema.org). Pages may pass their own; every page also names the publisher.
+const org = { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/favicon.svg`, email: SITE.email };
+const ld = schema ? { '@context': 'https://schema.org', '@graph': [org, schema] } : { '@context': 'https://schema.org', '@graph': [org, { '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, publisher: { '@id': `${SITE.url}/#org` }, inLanguage: 'en' }] };
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
 const path = Astro.url.pathname;
 const canon = canonical ?? (path.startsWith('/404') ? undefined : new URL(path, SITE.url).href);
@@ -19,9 +22,9 @@ const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'pa
   <meta name="description" content={description} />
   {canon && <link rel="canonical" href={canon} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
+  <link rel="preload" href="/fonts/IBMPlexSans-118b756c-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/plex.css" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content={SITE.name} />

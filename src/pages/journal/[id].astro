@@ -7,6 +7,7 @@ import { claimOf, claimsHomedAt } from '../../data/claims';
 import { layerOf, chapterOf, CHAPTERS } from '../../data/stack';
 import { JOURNAL_PHOTOS, LICENCE_URL } from '../../data/journal-photos';
 import { BOTTOM_LINES } from '../../data/bottom-lines';
+import SignUp from '../../components/SignUp.astro';
 export async function getStaticPaths() {
   // drafts render in `astro dev` only, so a draft can be read before it publishes; never in a build
   const posts = await getCollection('journal', ({ data }) => !data.draft || import.meta.env.DEV);
@@ -30,8 +31,17 @@ const layer = layerOf(p.id);
 const ch = chapterOf(p.id);
 const photo = JOURNAL_PHOTOS[p.id];
 const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const articleLd = {
+  '@type': 'Article', headline: p.data.title, description: p.data.summary,
+  datePublished: p.data.date.toISOString().slice(0, 10),
+  dateModified: (p.data.updated ?? p.data.date).toISOString().slice(0, 10),
+  author: { '@type': 'Person', name: 'Tommy Lau', url: `${SITE.url}/about/` },
+  publisher: { '@id': `${SITE.url}/#org` },
+  image: `${SITE.url}/og/${p.id}-${OG_VERSION}.png`,
+  mainEntityOfPage: `${SITE.url}/journal/${p.id}/`, inLanguage: 'en',
+};
 ---
-<Base title={p.data.title} description={p.data.summary} type="article" canonical={`${SITE.url}/journal/${p.id}/`} image={`/og/${p.id}-${OG_VERSION}.png`}>
+<Base title={p.data.title} description={p.data.summary} type="article" canonical={`${SITE.url}/journal/${p.id}/`} image={`/og/${p.id}-${OG_VERSION}.png`} schema={articleLd}>
   <article>
     <header class="article-head">
       <p class="crumb"><a href="/journal/">Journal</a><span aria-hidden="true">/</span>{ch ? <><a href={`/#${p.id}`}>Chapter {ch.n} of {CHAPTERS.length}</a><span aria-hidden="true">/</span>{ch.name}</> : 'Other'}</p>
@@ -51,7 +61,7 @@ const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', mon
       )}
       {photo && (
         <figure class="lead-photo">
-          <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} decoding="async" style={photo.pos ? `--pos: ${photo.pos}` : undefined} />
+          <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} decoding="async" fetchpriority="high" style={photo.pos ? `--pos: ${photo.pos}` : undefined} />
           <figcaption>{photo.caption}. Photo: <a href={photo.page} rel="noopener">{photo.credit}</a>, {LICENCE_URL[photo.licence] && <a href={LICENCE_URL[photo.licence]} rel="noopener license">{photo.licence}</a>}{LICENCE_URL[photo.licence] ? ', resized' : photo.licence}</figcaption>
         </figure>
       )}
@@ -92,6 +102,8 @@ const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', mon
         )}
       </nav>
     )}
+
+    <SignUp force={import.meta.env.DEV || import.meta.env.PUBLIC_SIGNUP_PREVIEW === "1"} />
 
     <footer class="article-foot">
       Written by {SITE.author}. If you think the argument is wrong, I would genuinely like to hear it: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.

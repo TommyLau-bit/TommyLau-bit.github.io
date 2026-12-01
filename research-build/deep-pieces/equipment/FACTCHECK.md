@@ -78,6 +78,7 @@ Fix: "Over the preceding decades, the Department of Energy recorded in 2012, ...
 
 **14. EEI comparison mixes a plan with an actual.**
 Text: "plan about $239bn of capital spending in 2026 ... against $204bn in 2024." I could not find the $239bn at source. The wording already says "plan", so it is acceptable if the 9 July 2026 EEI document is confirmed. Fix if unconfirmed: cut it, or use EEI's verified figure for 2025 (about $208bn, a projection).
+FIXED 1 Dec 2026: EEI's industry facts page (eei.org/resources-and-media/industry-facts) says "a record $239 billion this year"; evidence note and sources now cite and link that page.
 
 **15. Hitachi: wording to confirm.**
 The June 2026 energy deck (Japanese version, TSE disclosure, 9 June 2026) confirms these points: backlog "2.5 to 3 times revenue, stable"; about $11bn (FY2020), $60bn (FY2025) and about $100bn (FY2030) at FY2026 budget rates; investment of more than $6bn in 2024 to 2027 against $3bn in 2020 to 2023; more than 40 brownfield and greenfield plants. It also says it invests "only in projects with secured profitability". I did not find the English "not building over-capacity" Q&A wording. The deck also shows more than $2bn for North America in 2024 to 2027, while the piece says "its American programme alone is now around $1.5bn". Those can be consistent (US against North America), but a PM may ask.

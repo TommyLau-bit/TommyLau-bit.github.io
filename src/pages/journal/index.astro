@@ -1,4 +1,5 @@
 ---
+import SignUp from '../../components/SignUp.astro';
 // The journal page (1 Dec 2026 site audit, Tier 3): every chapter in reading order with its
 // dates and reading time, and a short "Start here". After Construction Physics' contents list
 // and Thunder Said's start page. The home page stays the front door.
@@ -78,6 +79,7 @@ const last = rows.map((r) => r.updated ?? r.date).sort((a, b) => b.valueOf() - a
           </li>
         ))}
       </ol>
+      <SignUp force={import.meta.env.DEV || import.meta.env.PUBLIC_SIGNUP_PREVIEW === "1"} />
     </div>
   </section>
 
