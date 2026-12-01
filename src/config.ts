@@ -5,7 +5,7 @@ export const SITE = {
   description:
     'A journal on one question: what decides how fast an AI data centre gets its power. The grid connection, the equipment, gas, solar and batteries, and nuclear, in seven chapters from primary sources and written to be understood by anyone.',
   author: 'Tommy Lau',
-  email: 'tommyllk2003@gmail.com',
+  email: 'tommy@thephysicallayer.fyi',
   linkedin: 'https://www.linkedin.com/in/tommy-lau-170364253',
   linkedinPage: 'https://www.linkedin.com/company/143897682/',
   url: 'https://thephysicallayer.fyi',
