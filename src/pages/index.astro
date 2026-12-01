@@ -6,6 +6,7 @@ import { CHAPTERS, layerOf } from '../data/stack';
 import { BRIEFS_LIVE } from '../config';
 import { BOTTOM_LINES } from '../data/bottom-lines';
 import { readingTime } from '../utils';
+import SignUp from '../components/SignUp.astro';
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const all = await getCollection('journal', ({ data }) => !data.draft);
 const byId = Object.fromEntries(all.map((p) => [p.id, p]));
@@ -66,6 +67,7 @@ const other = all.filter((p) => !mapped.has(p.id)).sort((a, b) => b.data.date.va
       {BRIEFS_LIVE && <a class="bx-notecard" href="/briefs/"><span class="bx-note-k">Briefs</span><span class="bx-note-t">Fixed-price research on data-centre power in Johor</span><span class="bx-note-d">One question answered in writing, price agreed before we start.</span></a>}
       <a class="bx-notecard" href="/about/"><span class="bx-note-k">About</span><span class="bx-note-t">What we do and how we work</span><span class="bx-note-d">Primary sources, plain English, and what would change the view.</span></a>
     </div>
+    <SignUp />
   </section>
 
   <p class="home-walk" id="descent-intro">Or follow the power, stop by stop.</p>
