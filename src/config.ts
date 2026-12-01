@@ -23,4 +23,5 @@ export const BRIEFS_LIVE = true;
 // Service: Buttondown (free to 100 subscribers, then about US$9 a month; check at sign-up). Goes live only when Tommy
 // has created the account himself and said yes. Account created by Tommy 1 Dec 2026 (buttondown.com/thephysicallayer, business email).
 // The privacy page shows its sign-up section only while live is true.
-export const SIGNUP = { live: true, list: 'thephysicallayer' };
+// 1 Dec 2026: moved to Substack (free), thephysicallayerfyi.substack.com. Buttondown no longer used.
+export const SIGNUP: { live: boolean; pub: string; mode: 'form' | 'link' } = { live: true, pub: 'thephysicallayerfyi', mode: 'link' };

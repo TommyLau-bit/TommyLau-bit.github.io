@@ -12,7 +12,7 @@ const showSignup = SIGNUP.live || import.meta.env.PUBLIC_SIGNUP_PREVIEW === '1';
     <p class="privacy-date">Last updated 1 December 2026</p>
 
     <h2>The short version</h2>
-    <p>We collect almost nothing. This site has no analytics, no advertising, no tracking cookies and no sign-up forms. The only personal data we hold is what you choose to send us by email.</p>
+    <p>We collect almost nothing. This site has no analytics, no advertising, no tracking cookies and no third-party scripts. The only personal data we hold is what you choose to send us by email{showSignup && ' or give to the email sign-up'}.</p>
 
     <h2>Reading the site</h2>
     <ul>
@@ -27,14 +27,14 @@ const showSignup = SIGNUP.live || import.meta.env.PUBLIC_SIGNUP_PREVIEW === '1';
 
     {showSignup && <>
     <h2>The email sign-up</h2>
-    <p>If you sign up for new chapters by email, your address is held by Buttondown, the service that sends the emails, under <a href="https://buttondown.com/legal/privacy" rel="noopener">its privacy policy</a>. We use it only to send new or substantially updated chapters. Every email has a one-click unsubscribe link, and you can also ask us to remove you.</p>
+    <p>If you sign up for new chapters by email, your address goes to Substack, the service that sends the emails, and is held under <a href="https://substack.com/privacy" rel="noopener">its privacy policy</a>. Nothing from Substack loads on this site until you press the button. We use it only to send new or substantially updated chapters. Every email has a one-click unsubscribe link, and you can also ask us to remove you.</p>
     </>}
 
     <h2>Your rights</h2>
     <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it where we are not required to keep it. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We handle personal data in line with Malaysia's Personal Data Protection Act 2010.</p>
 
     <h2>Changes</h2>
-    <p>If anything here changes, for example if we add an email sign-up, we will update this page and its date first.</p>
+    <p>If anything here changes, we will update this page and its date first.</p>
   </article>
 </Base>
 
