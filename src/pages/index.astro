@@ -4,6 +4,9 @@ import Descent from '../components/Descent.astro';
 import { getCollection } from 'astro:content';
 import { CHAPTERS, layerOf } from '../data/stack';
 import { BRIEFS_LIVE } from '../config';
+import { BOTTOM_LINES } from '../data/bottom-lines';
+import { readingTime } from '../utils';
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const all = await getCollection('journal', ({ data }) => !data.draft);
 const byId = Object.fromEntries(all.map((p) => [p.id, p]));
 // The story in seven chapters (stack.ts CHAPTERS), each handing off to the next.
@@ -17,53 +20,54 @@ const chapters = CHAPTERS.filter((c) => byId[c.slug]).map((c, i) => {
 });
 const mapped = new Set(CHAPTERS.map((c) => c.slug));
 const other = all.filter((p) => !mapped.has(p.id)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-// "The equipment queue: transformer makers..." shows as a headline with a line under it.
-const split = (t: string) => {
-  const m = t.match(/^(.+?)(?::\s|\.\s)(.+)$/);
-  return m ? [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1)] : [t, ''];
-};
 ---
 <Base wide>
   <section class="front" aria-label="The Physical Layer">
     <div class="front-in">
       <p class="front-line">Power for AI data centres</p>
       <h1 class="front-name">The Physical <span>Layer</span></h1>
-      <p class="front-lead">AI's limit is power. Demand for power has outrun the grid, so AI data centres look for a faster way in or build their own. Every way around the grid has its own queue: the equipment makers, the turbine makers, the winter night and the reactors' fuel. This journal follows that one problem in seven chapters, from the grid connection to the reactor, from primary sources.</p>
+      <p class="front-lead">AI's limit is power. Demand has outrun the grid, and every way around it has its own queue: the equipment makers, the turbine makers, the winter night and the reactors' fuel. This journal follows that one problem in seven chapters, from the grid connection to the reactor, from primary sources.</p>
       <p class="front-btns"><a class="btn btn--solid" href="#chapters">Read the journal</a>{BRIEFS_LIVE ? <a class="btn btn--line" href="/briefs/">Commissioned briefs</a> : <a class="btn btn--line" href="#descent">Follow the power</a>}</p>
     </div>
-    <ul class="front-strip">
-      <li><a href="#chapters"><span class="front-strip-h">Journal</span><span class="front-strip-d">Seven chapters, from the grid to the reactors</span></a></li>
-      <li><a href="#descent"><span class="front-strip-h">Follow the power</span><span class="front-strip-d">Where the power goes, stop by stop</span></a></li>
-      {BRIEFS_LIVE
-        ? <li><a href="/briefs/"><span class="front-strip-h">Briefs</span><span class="front-strip-d">Fixed-price research on Johor and Batam</span></a></li>
-        : <li><a href="/power/"><span class="front-strip-h">The power roster</span><span class="front-strip-d">Every way to power a data centre, side by side</span></a></li>}
-    </ul>
   </section>
 
   <section class="home-list" id="chapters" aria-label="The story in seven chapters">
-    <h2 class="home-list-h">The seven chapters</h2>
-    <ol class="home-rows">
+    <div class="home-list-top">
+      <h2 class="home-list-h">The seven chapters</h2>
+      <a class="home-all" href="/journal/">All chapters and where to start &rarr;</a>
+    </div>
+    <ol class="jx-list">
       {chapters.map((c) => (
-        <li class="home-row home-row--energy" id={c.slug}>
+        <li id={c.slug}>
           {c.anchor && <span class="home-anchor" id={c.anchor}></span>}
-          <p class="home-row-n">Chapter {c.n}{c.layer && <> · {c.layer.name}</>}</p>
-          <ul class="home-row-pieces">
-            <li class="home-piece"><a href={`/journal/${c.slug}/`}><span class="home-piece-h">{split(c.p.data.title)[0]}</span>{split(c.p.data.title)[1] && <span class="home-piece-d">{split(c.p.data.title)[1]}</span>}</a></li>
-            <li class="home-next">{c.next}</li>
-          </ul>
+          <a href={`/journal/${c.slug}/`}>
+            <span class="jx-n">{String(c.n).padStart(2, '0')}</span>
+            <span class="jx-body">
+              <span class="jx-name">{c.name}{c.layer && <> · {c.layer.name}</>}</span>
+              <span class="jx-title">{c.p.data.title}</span>
+              <span class="jx-lead">{BOTTOM_LINES[c.slug]?.[0] ?? c.p.data.summary}</span>
+              <span class="jx-meta">{c.p.data.updated ? `Updated ${fmt(c.p.data.updated)}` : `Published ${fmt(c.p.data.date)}`} · {readingTime(c.p.body ?? '')} min read</span>
+            </span>
+          </a>
         </li>
       ))}
-      {other.length > 0 && (
-        <li class="home-row" id="other">
-          <p class="home-row-n">Other</p>
-          <ul class="home-row-pieces">
-            {other.map((p) => <li class="home-piece"><a href={`/journal/${p.id}/`}><span class="home-piece-h">{split(p.data.title)[0]}</span>{split(p.data.title)[1] && <span class="home-piece-d">{split(p.data.title)[1]}</span>}</a></li>)}
-          </ul>
-        </li>
-      )}
     </ol>
+    {other.length > 0 && (
+      <ul class="home-other">
+        {other.map((p) => <li><a href={`/journal/${p.id}/`}>{p.data.title}</a></li>)}
+      </ul>
+    )}
   </section>
 
-  <p class="home-walk">Or follow the power, stop by stop.</p>
+  <section class="home-more" aria-label="More from The Physical Layer">
+    <h2 class="home-list-h">Also here</h2>
+    <div class="bx-notes">
+      <a class="bx-notecard" href="/power/"><span class="bx-note-k">Scorecard</span><span class="bx-note-t">Every way to power an AI data centre, graded A to E</span><span class="bx-note-d">Thirteen options, five ratings, every grade from one sourced number.</span></a>
+      {BRIEFS_LIVE && <a class="bx-notecard" href="/briefs/"><span class="bx-note-k">Briefs</span><span class="bx-note-t">Fixed-price research on data-centre power in Johor</span><span class="bx-note-d">One question answered in writing, price agreed before we start.</span></a>}
+      <a class="bx-notecard" href="/about/"><span class="bx-note-k">About</span><span class="bx-note-t">What we do and how we work</span><span class="bx-note-d">Primary sources, plain English, and what would change the view.</span></a>
+    </div>
+  </section>
+
+  <p class="home-walk" id="descent-intro">Or follow the power, stop by stop.</p>
   <Descent />
 </Base>
