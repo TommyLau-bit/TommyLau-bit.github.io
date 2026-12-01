@@ -32,6 +32,7 @@ const shape = (c: { g: Record<RatingKey, Grade> }) => poly(RATINGS.map((R) => re
 const rings = [1, 0.8, 0.6, 0.4, 0.2].map((f) => poly(RATINGS.map(() => f)));
 const spokes = RATINGS.map((_, i) => at(i, 1));
 const labels = RATINGS.map((R, i) => { const [x, y] = at(i, 1.42); return { key: R.key, x: x.toFixed(1), y: y.toFixed(1), t: R.name }; });
+const rank = (x: Grade) => ({ '∞': 0, A: 1, B: 2, C: 3, D: 4, E: 5, '?': 9 } as Record<string, number>)[x] ?? 9;
 const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi' : x === 'D' || x === 'E' ? 'is-lo' : x === '?' ? 'is-na' : '');
 ---
 <Base title="Power" description="Every way to power an AI data centre, as a roster of player cards: the grid, gas turbines, engines, fuel cells, solar, batteries and reactors." wide>
@@ -53,8 +54,39 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
       </div>
     </section>
   </div>
-  <section class="pw-keysec">
-    <p class="bx-label">How to read a card</p>
+  <section class="sc" id="scorecard" aria-labelledby="sc-h">
+    <p class="bx-label">The scorecard</p>
+    <h2 class="sc-h" id="sc-h">No machine beats the grid on everything: each one buys speed or size with cost or stamina.</h2>
+    <div class="sc-legend" aria-hidden="true">
+      {GRADES.map((G) => <span class="sc-lg"><span class={`sc-t sc-${G}`}>{G}</span>{GRADE_WORD[G]}</span>)}
+      <span class="sc-lg"><span class="sc-t sc-na">?</span>no sourced number</span>
+    </div>
+    <div class="sc-wrap">
+      <table class="sc-table">
+        <thead>
+          <tr>
+            <th scope="col" class="sc-name">Option</th>
+            {RATINGS.map((R, i) => <th scope="col"><button type="button" class="sc-sort" data-col={i + 1} title={R.hint}>{R.name}</button></th>)}
+          </tr>
+        </thead>
+        {GROUPS.filter((g) => g.id !== 'grid').map((g) => (
+          <tbody class="sc-group">
+            <tr class="sc-band"><th colspan={RATINGS.length + 1} scope="colgroup"><span>{g.name}</span></th></tr>
+            {cards.filter((c) => c.group === g.id).map((c) => (
+              <tr class="sc-row">
+                <th scope="row" class="sc-name"><a href={`#${c.id}`}>{c.name}</a><span class="sc-role">{c.role}</span></th>
+                {RATINGS.map((R) => {
+                  const G = c.g[R.key];
+                  const cls = G === '?' ? 'na' : G === '∞' ? 'A' : G;
+                  return <td data-v={rank(G)}><span class={`sc-t sc-${cls}`} title={`${R.name} ${G}: ${figure(R, c.stats[R.input])}`}>{G}</span></td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+    <p class="sc-note">Each grade reads one sourced number: hover or tap a grade to see it, or <a href="#formulas">see the bands and every source</a>. &infin; on Stamina means it needs no fuel. There is no overall grade: the ratings measure different things. Tap a column to sort; tap a name to see its card. The grid itself is the benchmark and carries no grades.</p>
     <dl class="pw-key">
       {RATINGS.map((R) => <div><dt>{R.name}</dt><dd>{R.hint}</dd></div>)}
     </dl>
@@ -101,17 +133,9 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
               <h3>{c.name}</h3>
               {c.examples && <p class="pcard-ex">{c.examples}</p>}
               <div class="pcard-stats">
-                <svg class="pcard-radar" viewBox="0 -4 240 216" role="img" aria-label={`${c.name}: ` + RATINGS.map((R) => `${R.name} ${c.g[R.key]}`).join(', ')}>
-                  {rings.map((r) => <polygon class="rd-ring" points={r} />)}
-                  {spokes.map(([x, y]) => <line class="rd-ring" x1={CX} y1={CY} x2={x.toFixed(1)} y2={y.toFixed(1)} />)}
-                  <polygon class="rd-shape" points={shape(c)} />
-                  {labels.map((l) => (
-                    <g>
-                      <text class="rd-label" x={l.x} y={(+l.y - 10).toFixed(1)} text-anchor="middle">{l.t}</text>
-                      <text class={`rd-grade ${gradeClass(c.g[l.key])}`} x={l.x} y={(+l.y + 9).toFixed(1)} text-anchor="middle">{c.g[l.key]}</text>
-                    </g>
-                  ))}
-                </svg>
+                <ul class="pcard-strip" aria-label={`${c.name}: ` + RATINGS.map((R) => `${R.name} ${c.g[R.key]}`).join(', ')}>
+                  {RATINGS.map((R) => { const G = c.g[R.key]; return <li><span class={`sc-t sc-${G === '?' ? 'na' : G === '∞' ? 'A' : G}`}>{G}</span><span class="ps-k">{R.name}</span></li>; })}
+                </ul>
                 <ul class="pcard-grades">
                   {RATINGS.map((R) => (
                     <li>
@@ -176,6 +200,36 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
   })();
 </script>
 
+<script is:inline>
+  // scorecard: tap a column to sort best first; tap again to go back to groups.
+  (function () {
+    var table = document.querySelector('.sc-table'); if (!table) return;
+    var groups = Array.prototype.slice.call(table.tBodies);
+    var flat = document.createElement('tbody'); flat.className = 'sc-flat';
+    var rows = Array.prototype.slice.call(table.querySelectorAll('.sc-row'));
+    rows.forEach(function (r, i) { r.dataset.i = i; });
+    var home = rows.map(function (r) { return r.parentNode; });
+    var cur = null;
+    table.querySelectorAll('.sc-sort').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var col = +b.dataset.col;
+        table.querySelectorAll('.sc-sort').forEach(function (x) { x.removeAttribute('aria-sort'); });
+        if (cur === col) {
+          rows.forEach(function (r, i) { home[i].appendChild(r); });
+          groups.forEach(function (g) { g.hidden = false; }); flat.remove(); cur = null; return;
+        }
+        cur = col; b.setAttribute('aria-sort', 'ascending');
+        var sorted = rows.slice().sort(function (a, c) {
+          var d = (+a.cells[col].dataset.v) - (+c.cells[col].dataset.v);
+          return d || (+a.dataset.i - +c.dataset.i);
+        });
+        sorted.forEach(function (r) { flat.appendChild(r); });
+        groups.forEach(function (g) { g.hidden = true; }); table.appendChild(flat);
+      });
+    });
+  })();
+</script>
+
 <style is:global>
   .pw-keysec { margin: 2.5rem 0 0; }
   .bx-stat-d a { color: var(--night-ink); }
@@ -206,8 +260,8 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
     --hot: #f87171; --cool: #22d3ee; --fuel: #ff6a2b; --metal: transparent;
     position: relative; display: flex; flex-direction: column; overflow: hidden;
     background: var(--bg-elev); border-radius: 14px; font-family: var(--sans); scroll-margin-top: 3.5rem;
-    border: 2px solid var(--tier);
-    box-shadow: 0 10px 24px -16px rgba(0,0,0,.5);
+    border: 1px solid var(--rule); border-radius: 6px;
+    box-shadow: none;
     transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .55s ease, filter .55s ease;
   }
   .pcard.is-hidden { opacity: 0; transform: translateY(18px) scale(0.97); filter: grayscale(1); }
@@ -216,7 +270,7 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
   .pcard-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
   .pcard-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
   .pcard-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 35%); pointer-events: none; z-index: 1; }
-  .pcard-role { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--tier); border-radius: 6px; padding: 0.3rem 0.6rem; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .pcard-role { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-family: var(--mono); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--accent); background: #0b0d10; border-radius: 3px; padding: 0.3rem 0.55rem; }
   .pw-key { display: grid; gap: 0.3rem; max-width: 44rem; margin: 1.1rem 0 0.4rem; font-family: var(--sans); font-size: 0.9rem; }
   .pw-key div { display: flex; gap: 0.4rem; align-items: baseline; }
   .pw-key dt { font-weight: 800; white-space: nowrap; }
@@ -231,14 +285,6 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
   .pcard-ex { margin: -0.4rem 0 0; font-size: 0.78rem; color: var(--ink-3); line-height: 1.35; }
 
   .pcard-stats { display: grid; gap: 0.35rem; }
-  .pcard-radar { display: block; width: 100%; max-width: 17rem; height: auto; margin: 0 auto; }
-  .rd-ring { fill: none; stroke: var(--rule); stroke-width: 1; }
-  .rd-shape { fill: var(--tier); fill-opacity: 0.35; stroke: var(--tier); stroke-width: 2.2; stroke-linejoin: round; }
-  .rd-label { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--ink-3); }
-  .rd-grade { font-family: var(--sans); font-size: 21px; font-weight: 900; fill: var(--ink); }
-  .rd-grade.is-hi { fill: var(--good); }
-  .rd-grade.is-lo { fill: var(--bad); }
-  .rd-grade.is-na { fill: var(--ink-3); }
   .pcard-grades { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.8rem; }
   .pcard-grades li { font-size: 0.72rem; line-height: 1.25; }
   .pg-name { display: block; color: var(--ink-2); font-weight: 700; }
@@ -249,14 +295,71 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
   .pw-bands th small { display: block; font-weight: 500; color: var(--ink-3); }
 
   .pcard-ab, .pcard-wk { margin: 0; font-size: 0.86rem; line-height: 1.4; }
-  .pcard-ab span, .pcard-wk span { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-  .pcard-ab span { color: var(--good); }
-  .pcard-wk span { color: var(--bad); }
+  .pcard-ab span, .pcard-wk span { display: block; font-family: var(--mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.1rem; }
+  .pcard-ab span { color: var(--accent); }
+  .pcard-wk span { color: var(--ink-3); }
   .pcard-ch { margin: auto 0 0; display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.8rem; font-weight: 650; }
   .pcard-ch a { color: var(--accent); text-decoration: none; }
   @media (hover: hover) { .pcard-ch a:hover { text-decoration: underline; } }
   .pcard-credit { margin: 0; font-size: 0.66rem; line-height: 1.35; color: var(--ink-3); }
   .pcard-credit a { color: var(--ink-3); }
+
+  /* the scorecard: one orange scale, letter always printed */
+  .sc { margin: 2.5rem 0 0; font-family: var(--sans); scroll-margin-top: 3.5rem; }
+  .sc-h { font-family: var(--sans); font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.25; letter-spacing: -0.015em; margin: 0.3rem 0 1rem; max-width: 46rem; }
+  .sc-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0 0 1rem; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); }
+  .sc-lg { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .sc-t { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 3px; font-family: var(--mono); font-weight: 700; font-size: 0.85rem; line-height: 1; flex: none; }
+  .sc-A { background: #8f2f00; color: #fff; }
+  .sc-B { background: #d4521a; color: #fff; }
+  .sc-C { background: #ff6a2b; color: #1a1a1a; }
+  .sc-D { background: #ffb08a; color: #1a1a1a; }
+  .sc-E { background: #ffe4d6; color: #1a1a1a; }
+  .sc-na { background: transparent; color: var(--ink-3); border: 1px dashed var(--ink-3); }
+  :root[data-theme="dark"] .sc-A { background: #ff6a2b; color: #111; }
+  :root[data-theme="dark"] .sc-B { background: #d9581f; color: #111; }
+  :root[data-theme="dark"] .sc-C { background: #9c3f17; color: #f2e6df; }
+  :root[data-theme="dark"] .sc-D { background: #5e2a14; color: #f2e6df; }
+  :root[data-theme="dark"] .sc-E { background: #33201a; color: #f2e6df; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sc-A { background: #ff6a2b; color: #111; }
+    :root:not([data-theme="light"]) .sc-B { background: #d9581f; color: #111; }
+    :root:not([data-theme="light"]) .sc-C { background: #9c3f17; color: #f2e6df; }
+    :root:not([data-theme="light"]) .sc-D { background: #5e2a14; color: #f2e6df; }
+    :root:not([data-theme="light"]) .sc-E { background: #33201a; color: #f2e6df; }
+  }
+  .sc-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg-elev); }
+  .sc-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 34rem; font-size: 0.88rem; }
+  .sc-table th, .sc-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; background: var(--bg-elev); }
+  .sc-table thead th { position: sticky; top: 0; z-index: 2; background: #0b0d10; border-bottom: 0; }
+  .sc-table .sc-name { position: sticky; left: 0; z-index: 1; min-width: 13rem; max-width: 17rem; border-right: 1px solid var(--rule); }
+  .sc-table thead .sc-name { z-index: 3; color: #9aa3ad; font-family: var(--mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-right-color: #23272d; }
+  .sc-sort { all: unset; cursor: pointer; font-family: var(--mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #e8eaed; white-space: nowrap; }
+  .sc-sort::after { content: ' \2195'; color: #6b737c; }
+  .sc-sort[aria-sort="ascending"] { color: #ff6a2b; }
+  .sc-sort[aria-sort="ascending"]::after { content: ' \2193'; color: #ff6a2b; }
+  .sc-sort:focus-visible { outline: 2px solid #ff6a2b; outline-offset: 3px; }
+  .sc-band th { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--bg) !important; padding-top: 0.9rem; }
+  .sc-band th span { position: sticky; left: 0.6rem; }
+  .sc-name a { display: block; color: var(--ink); font-weight: 650; text-decoration: none; line-height: 1.25; }
+  @media (hover: hover) { .sc-name a:hover { color: var(--accent); } .sc-row:hover td, .sc-row:hover th { background: var(--bg); } }
+  .sc-role { display: block; margin-top: 0.15rem; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .sc-table td { white-space: nowrap; text-align: center; }
+  .sc-table thead th { text-align: center; }
+  .sc-table thead .sc-name { text-align: left; }
+  .sc-table td > span { vertical-align: middle; }
+  .sc-table td .sc-t { vertical-align: middle; }
+  .sc-fig { display: inline-block; max-width: 7.5rem; margin-left: 0.45rem; white-space: normal; font-family: var(--mono); font-size: 0.66rem; line-height: 1.25; color: var(--ink-3); vertical-align: middle; }
+  .sc-note { margin: 0.8rem 0 0; font-size: 0.82rem; color: var(--ink-3); max-width: 46rem; line-height: 1.5; }
+  .sc-note a { color: var(--accent); }
+  .sc-updated { margin: 0.3rem 0 0; font-family: var(--mono); font-size: 0.68rem; color: var(--ink-3); letter-spacing: 0.04em; }
+  @media (max-width: 560px) { .sc-fig { display: none; } .sc-table { min-width: 0; } .sc-table .sc-name { min-width: 8.5rem; } .sc-table th, .sc-table td { padding: 0.45rem 0.4rem; } }
+
+  /* the grade strip on each card */
+  .pcard-strip { list-style: none; margin: 0.1rem 0 0.2rem; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3rem; }
+  .pcard-strip li { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+  .pcard-strip .sc-t { width: 100%; height: 2.1rem; font-size: 1rem; }
+  .ps-k { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); text-align: center; line-height: 1.1; }
 
   .pw-how { margin: 3.5rem 0 2rem; max-width: 52rem; font-family: var(--sans); font-size: 0.88rem; border-top: 1px solid var(--rule); padding-top: 1rem; scroll-margin-top: 3.5rem; }
   .pw-how summary { cursor: pointer; font-weight: 700; font-size: 1rem; }
