@@ -2,10 +2,11 @@
 // Request a brief: our own page and form (Tommy 1 Dec 2026: the mailto button felt abrupt, "a bit sus").
 // Pattern from Axis Intelligence, TeleGeography, Baxtel and NN/g form guidance: one line, reply-time promise,
 // three steps, a short single-column form, trust lines beside it. Research: business/system/request_page_research.md
-// Backend: FormSubmit (formsubmit.co), plain HTML POST, honeypot, no CAPTCHA, back to our own thank-you page.
+// Backend: Web3Forms (web3forms.com), plain HTML POST, honeypot, no CAPTCHA, back to our own thank-you page (same domain, free plan). The access key is public by design.
 import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../config';
-const action = `https://formsubmit.co/${SITE.email}`;
+const action = 'https://api.web3forms.com/submit';
+const W3F_KEY = '4639f93c-3654-42c5-a4b9-aa41474bd3d8';
 ---
 <Base wide title="Request a brief" description="Tell us what you need to know about data-centre power in Johor. A written scope and a fixed price within one working day. No call needed." canonical={`${SITE.url}/briefs/request/`}>
 <div class="bx">
@@ -25,11 +26,11 @@ const action = `https://formsubmit.co/${SITE.email}`;
       </div>
 
       <form class="rq-form" action={action} method="POST">
-        <input type="hidden" name="_subject" value="Brief request from thephysicallayer.fyi" />
-        <input type="hidden" name="_next" value={`${SITE.url}/briefs/request/thanks/`} />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="text" name="_honey" class="rq-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="access_key" value={W3F_KEY} />
+        <input type="hidden" name="subject" value="Brief request from thephysicallayer.fyi" />
+        <input type="hidden" name="from_name" value="The Physical Layer request form" />
+        <input type="hidden" name="redirect" value={`${SITE.url}/briefs/request/thanks/`} />
+        <input type="checkbox" name="botcheck" class="rq-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <label class="rq-l" for="rq-what">1. What do you want to know?</label>
         <p class="rq-hint">In your own words. A question is fine.</p>
