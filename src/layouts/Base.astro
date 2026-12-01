@@ -81,7 +81,7 @@ const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'pa
   <footer class="site-foot">
     <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;width:100%">
       <span>© {new Date().getFullYear()} {SITE.author}. Personal research, not investment advice.</span>
-      <span>{BRIEFS_LIVE && <><a href="/briefs/">Briefs</a> · </>}<a href="/rss.xml">RSS</a> · <a href={SITE.linkedinPage}>LinkedIn</a> · <a href={`mailto:${SITE.email}`}>Email</a></span>
+      <span>{BRIEFS_LIVE && <><a href="/briefs/">Briefs</a> · </>}<a href="/journal/">All chapters</a> · <a href="/rss.xml">RSS</a> · <a href={SITE.linkedinPage}>LinkedIn</a> · <a href={`mailto:${SITE.email}`}>Email</a> · <a href="/privacy/">Privacy</a></span>
     </div>
   </footer>
   <script is:inline>

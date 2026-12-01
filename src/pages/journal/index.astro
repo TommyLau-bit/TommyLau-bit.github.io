@@ -1,0 +1,106 @@
+---
+// The journal page (1 Dec 2026 site audit, Tier 3): every chapter in reading order with its
+// dates and reading time, and a short "Start here". After Construction Physics' contents list
+// and Thunder Said's start page. The home page stays the front door.
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { CHAPTERS } from '../../data/stack';
+import { BOTTOM_LINES } from '../../data/bottom-lines';
+import { readingTime } from '../../utils';
+const all = await getCollection('journal', ({ data }) => !data.draft);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const rows = CHAPTERS.map((c, i) => {
+  const p = all.find((x) => x.id === c.slug)!;
+  return { n: i + 1, slug: c.slug, name: c.name, title: p.data.title, lead: BOTTOM_LINES[c.slug]?.[0] ?? p.data.summary,
+    date: p.data.date, updated: p.data.updated, mins: readingTime(p.body ?? '') };
+});
+const total = rows.reduce((a, r) => a + r.mins, 0);
+const last = rows.map((r) => r.updated ?? r.date).sort((a, b) => b.valueOf() - a.valueOf())[0];
+---
+<Base title="The journal" description="Every chapter of The Physical Layer in reading order: one question about power for AI data centres, followed from the grid to the reactor." wide>
+<div class="bx">
+
+  <section class="bx-hero">
+    <div class="bx-in">
+      <div class="bx-narrow">
+        <p class="bx-kick">The journal</p>
+        <h1 class="bx-h1">One question, <span>seven chapters.</span></h1>
+        <p class="bx-lead">Where does the next gigawatt for AI come from, and why is every answer a queue? Each chapter follows the power one step further, from the grid connection to the reactor, and hands off to the next.</p>
+      </div>
+      <ul class="bx-stats">
+        <li><span class="bx-stat-k">Chapters</span><span class="bx-stat-v">{rows.length}</span><span class="bx-stat-d">read in order, or on their own</span></li>
+        <li><span class="bx-stat-k">Reading time</span><span class="bx-stat-v">{Math.round(total / 60 * 10) / 10} h</span><span class="bx-stat-d">all seven, end to end</span></li>
+        <li><span class="bx-stat-k">Sources</span><span class="bx-stat-v">Linked</span><span class="bx-stat-d">at the foot of every chapter</span></li>
+        <li><span class="bx-stat-k">Last updated</span><span class="bx-stat-v jx-date">{fmt(last)}</span><span class="bx-stat-d">each chapter shows its own date</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bx-sec">
+    <div class="bx-in bx-split">
+      <div>
+        <p class="bx-label">Start here</p>
+        <h2 class="bx-h2">Three ways in.</h2>
+        <ol class="jx-ways">
+          <li><b>The whole story.</b> Start at <a href={`/journal/${rows[0].slug}/`}>Chapter 1: {rows[0].name}</a> and follow the link at the end of each chapter.</li>
+          <li><b>Two minutes.</b> Read the three-line bottom line at the top of each chapter below.</li>
+          <li><b>The numbers.</b> Go to <a href="/power/">the Power scorecard</a>: every way to power a data centre, graded A to E from sourced figures.</li>
+        </ol>
+      </div>
+      <aside class="bx-spec">
+        <p class="bx-spec-k">Every chapter has</p>
+        <dl>
+          <div><dt>The bottom line</dt><dd>Three lines at the top</dd></div>
+          <div><dt>Plain English first</dt><dd>Then a section for investors with the numbers</dd></div>
+          <div><dt>The test</dt><dd>What would prove the view wrong</dd></div>
+          <div><dt>Dated sources</dt><dd>Linked where the document is online</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bx-sec bx-sec--alt">
+    <div class="bx-in">
+      <p class="bx-label">All chapters</p>
+      <h2 class="bx-h2">In reading order.</h2>
+      <ol class="jx-list">
+        {rows.map((r) => (
+          <li>
+            <a href={`/journal/${r.slug}/`}>
+              <span class="jx-n">{String(r.n).padStart(2, '0')}</span>
+              <span class="jx-body">
+                <span class="jx-name">{r.name}</span>
+                <span class="jx-title">{r.title}</span>
+                <span class="jx-lead">{r.lead}</span>
+                <span class="jx-meta">{r.updated ? `Updated ${fmt(r.updated)}` : `Published ${fmt(r.date)}`} · {r.mins} min read</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style is:global>
+  .jx-date { font-size: 1.35rem !important; line-height: 1.3; padding-top: 0.45rem; }
+  .jx-ways { margin: 0; padding: 0; list-style: none; counter-reset: w; max-width: 40rem; }
+  .jx-ways li { counter-increment: w; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-top: 1px solid var(--rule); color: var(--ink-2); line-height: 1.6; }
+  .jx-ways li:last-child { border-bottom: 1px solid var(--rule); }
+  .jx-ways li::before { content: counter(w, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem; font-family: var(--mono); font-size: 0.8rem; color: var(--accent-ink); }
+  .jx-ways b { color: var(--ink); }
+  .jx-ways a { color: var(--accent-ink); }
+  .jx-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .jx-list li { border-bottom: 1px solid var(--rule); }
+  .jx-list a { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.5rem; padding: 1.4rem 0.3rem; text-decoration: none; color: var(--ink); }
+  .jx-n { font-family: var(--mono); font-size: 0.9rem; color: var(--accent-ink); padding-top: 0.2rem; }
+  .jx-body { display: grid; gap: 0.3rem; max-width: 46rem; }
+  .jx-name { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+  .jx-title { font-weight: 700; font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .jx-lead { color: var(--ink-2); line-height: 1.55; }
+  .jx-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); margin-top: 0.2rem; }
+  @media (hover: hover) { .jx-list a:hover .jx-title { color: var(--accent-ink); } }
+  @media (max-width: 560px) { .jx-list a { grid-template-columns: 2.2rem 1fr; } }
+</style>

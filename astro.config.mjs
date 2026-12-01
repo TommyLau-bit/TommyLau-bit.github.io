@@ -14,8 +14,7 @@ const REDIRECTS = {
   // Start here was removed and the map became the homepage (Tommy, 30 Oct 2026).
   // /map/ is not here: src/pages/map.astro redirects it with its #layer kept.
   '/start': '/',
-  // the menu's Journal is the homepage; a typed /journal/ lands there too
-  '/journal': '/',
+  // /journal/ is the full chapter list since 1 Dec 2026 (src/pages/journal/index.astro)
   // the orbit piece was removed when the site narrowed to power for AI data centres (Tommy, 9 Nov 2026)
   '/journal/data-centres-in-space': '/',
   '/journal/powering-the-rack': '/',

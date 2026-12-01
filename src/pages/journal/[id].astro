@@ -34,7 +34,7 @@ const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', mon
 <Base title={p.data.title} description={p.data.summary} type="article" canonical={`${SITE.url}/journal/${p.id}/`} image={`/og/${p.id}-${OG_VERSION}.png`}>
   <article>
     <header class="article-head">
-      <p class="crumb"><a href="/">Journal</a><span aria-hidden="true">/</span>{ch ? <><a href={`/#${p.id}`}>Chapter {ch.n} of {CHAPTERS.length}</a><span aria-hidden="true">/</span>{ch.name}</> : 'Other'}</p>
+      <p class="crumb"><a href="/journal/">Journal</a><span aria-hidden="true">/</span>{ch ? <><a href={`/#${p.id}`}>Chapter {ch.n} of {CHAPTERS.length}</a><span aria-hidden="true">/</span>{ch.name}</> : 'Other'}</p>
       <h1>{p.data.title}</h1>
       <p class="article-lead">{p.data.summary}</p>
       <div class="byline">
