@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/redesign.css';
+import '../styles/house.css';
 import { SITE, BRIEFS_LIVE } from '../config';
 interface Props { title?: string; description?: string; canonical?: string; type?: 'website' | 'article'; wide?: boolean; image?: string; }
 const { title, description = SITE.description, canonical, type = 'website', wide = false, image = '/og-horizon-2.png' } = Astro.props;

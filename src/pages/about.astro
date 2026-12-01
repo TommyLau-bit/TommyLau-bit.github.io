@@ -1,16 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../config';
+import { SITE, BRIEFS_LIVE } from '../config';
+// House design, 1 Dec 2026 (Tommy: About to the same standard as the home and Briefs pages). Text unchanged.
 ---
-<Base title="About">
-  <header class="article-head"><h1>About this journal</h1></header>
-  <div class="prose">
-    <p>Most writing about AI is about models and chips. This journal covers one thing underneath them: power for AI data centres. It follows one question in seven chapters, from the grid connection through the transformers, the turbines, solar and batteries to the reactors, and asks at each step what decides whether the power arrives on time.</p>
-    <p>That layer is where the physics is slow, the data is public, and the constraint is real. It is also the part that almost nobody explains in plain language.</p>
-    <p>Each piece here starts with a one-line version anyone can understand, then goes as deep as the subject needs. Where I have a view, I say what would prove it wrong. The plain English comes first, and a section for investors follows on the same page, with the numbers, the claims on record and what would prove them wrong.</p>
-    <h2>Who writes it</h2>
-    <p>I'm {SITE.author}, a civil engineer by training (UCL MEng, 2025) who moved into investment research. I spent time as an Investment Analyst at Cross Labs / Cross Compass in Tokyo, and I now run this journal as Founder and Research Analyst, The Physical Layer, publishing research on power for AI data centres.</p>
-    <p>Engineering taught me to respect what physically has to be true. Research taught me to say what I think will happen, and what would prove me wrong. This journal is where the two meet.</p>
-    <p class="sources">Everything here is personal research, not investment advice. Reach me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or on <a href={SITE.linkedin}>LinkedIn</a>.</p>
-  </div>
+<Base title="About" wide>
+<div class="bx">
+
+  <section class="bx-hero">
+    <div class="bx-in">
+      <div class="bx-narrow">
+        <p class="bx-kick">About this journal</p>
+        <h1 class="bx-h1">The power underneath AI, <span>from primary sources.</span></h1>
+        <p class="bx-lead">Most writing about AI is about models and chips. This journal covers one thing underneath them: power for AI data centres. It follows one question in seven chapters, from the grid connection through the transformers, the turbines, solar and batteries to the reactors, and asks at each step what decides whether the power arrives on time.</p>
+        <p class="bx-btns"><a class="btn btn--solid" href="/#chapters">Read the journal &rarr;</a><a class="btn btn--line" href="/power">The power roster</a>{BRIEFS_LIVE && <a class="btn btn--line" href="/briefs">Commissioned briefs</a>}</p>
+      </div>
+      <ul class="bx-stats">
+        <li><span class="bx-stat-k">The story</span><span class="bx-stat-v">7</span><span class="bx-stat-d">chapters, from the grid connection to the reactor</span></li>
+        <li><span class="bx-stat-k">Sources</span><span class="bx-stat-v">Primary</span><span class="bx-stat-d">filings, regulators and grid operators</span></li>
+        <li><span class="bx-stat-k">Every piece</span><span class="bx-stat-v">2 layers</span><span class="bx-stat-d">plain English first, then a section for investors</span></li>
+        <li><span class="bx-stat-k">Every view</span><span class="bx-stat-v">Testable</span><span class="bx-stat-d">with what would prove it wrong</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bx-sec">
+    <div class="bx-in bx-split">
+      <div>
+        <p class="bx-label">What it covers</p>
+        <h2 class="bx-h2">Where the physics is slow.</h2>
+        <p class="bx-p">That layer is where the physics is slow, the data is public, and the constraint is real. It is also the part that almost nobody explains in plain language.</p>
+        <p class="bx-p">Each piece here starts with a one-line version anyone can understand, then goes as deep as the subject needs. Where I have a view, I say what would prove it wrong. The plain English comes first, and a section for investors follows on the same page, with the numbers, the claims on record and what would prove them wrong.</p>
+      </div>
+      <aside class="bx-spec">
+        <p class="bx-spec-k">How each piece works</p>
+        <dl>
+          <div><dt>One line</dt><dd>A version anyone can understand</dd></div>
+          <div><dt>The depth</dt><dd>As deep as the subject needs</dd></div>
+          <div><dt>For investors</dt><dd>The numbers and the claims on record</dd></div>
+          <div><dt>The test</dt><dd>What would prove the view wrong</dd></div>
+        </dl>
+        <a class="bx-spec-link" href="/#chapters">See the seven chapters &rarr;</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bx-sec bx-sec--alt">
+    <div class="bx-in">
+      <p class="bx-label">Who writes it</p>
+      <h2 class="bx-h2">{SITE.author}</h2>
+      <div class="bx-cols">
+        <p class="bx-p">I'm {SITE.author}, a civil engineer by training (UCL MEng, 2025) who moved into investment research. I spent time as an Investment Analyst at Cross Labs / Cross Compass in Tokyo, and I now run this journal as Founder and Research Analyst, The Physical Layer, publishing research on power for AI data centres.</p>
+        <p class="bx-p">Engineering taught me to respect what physically has to be true. Research taught me to say what I think will happen, and what would prove me wrong. This journal is where the two meet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bx-end">
+    <div class="bx-in">
+      <h2 class="bx-end-h">Get in touch.</h2>
+      <p class="bx-end-p">Everything here is personal research, not investment advice.</p>
+      <p class="bx-btns bx-btns--c"><a class="btn btn--solid" href={`mailto:${SITE.email}`}>Email me &rarr;</a><a class="btn btn--line" href={SITE.linkedin}>LinkedIn</a></p>
+    </div>
+  </section>
+
+</div>
 </Base>

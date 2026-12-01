@@ -35,14 +35,30 @@ const labels = RATINGS.map((R, i) => { const [x, y] = at(i, 1.42); return { key:
 const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi' : x === 'D' || x === 'E' ? 'is-lo' : x === '?' ? 'is-na' : '');
 ---
 <Base title="Power" description="Every way to power an AI data centre, as a roster of player cards: the grid, gas turbines, engines, fuel cells, solar, batteries and reactors." wide>
-  <header class="article-head pw-head">
-    <h1>Power: the roster</h1>
-    <p class="pw-lede">Every way to power an AI data centre, as a team of players. The grid comes first as the default every builder starts from; the cards are the machines they build when it makes them wait.</p>
+  <div class="bx">
+    <section class="bx-hero">
+      <div class="bx-in">
+        <div class="bx-narrow">
+          <p class="bx-kick">Power · the roster</p>
+          <h1 class="bx-h1">Every way to power an AI data centre, <span>as a team of players.</span></h1>
+          <p class="bx-lead">The grid comes first as the default every builder starts from; the cards are the machines they build when it makes them wait.</p>
+          <p class="bx-btns"><a class="btn btn--solid" href="#grid">Meet the players &rarr;</a><a class="btn btn--line" href="#formulas">How the grades work</a></p>
+        </div>
+        <ul class="bx-stats">
+          <li><span class="bx-stat-k">Players</span><span class="bx-stat-v">{cards.length}</span><span class="bx-stat-d">ways to power a data centre, plus the grid they start from</span></li>
+          <li><span class="bx-stat-k">Ratings</span><span class="bx-stat-v">{RATINGS.length}</span><span class="bx-stat-d">{RATINGS.map((R) => R.name).join(', ')}</span></li>
+          <li><span class="bx-stat-k">Grades</span><span class="bx-stat-v">A to E</span><span class="bx-stat-d">A is excellent, E is very weak</span></li>
+          <li><span class="bx-stat-k">Evidence</span><span class="bx-stat-v">1 number</span><span class="bx-stat-d">behind every grade, sourced: <a href="#formulas">see the bands</a></span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <section class="pw-keysec">
+    <p class="bx-label">How to read a card</p>
     <dl class="pw-key">
       {RATINGS.map((R) => <div><dt>{R.name}</dt><dd>{R.hint}</dd></div>)}
     </dl>
-    <p class="pw-keynote">Graded A (excellent) to E (very weak), each from one sourced number: <a href="#formulas">see the bands</a>.</p>
-  </header>
+  </section>
 
   {GROUPS.map((g) => (
     <section class="pw-group" id={g.id}>
@@ -161,6 +177,8 @@ const gradeClass = (x: Grade) => (x === 'A' || x === 'B' || x === '∞' ? 'is-hi
 </script>
 
 <style is:global>
+  .pw-keysec { margin: 2.5rem 0 0; }
+  .bx-stat-d a { color: var(--night-ink); }
   .pw-head { padding-bottom: 0.5rem; }
   .pw-head .kicker { color: var(--accent); }
   .pw-lede { font-size: 1.15rem; color: var(--ink-2); max-width: 40rem; margin: 0; }
