@@ -102,9 +102,10 @@ import { SITE } from '../config';
     <div class="bx-in">
       <p class="bx-label">Free notes</p>
       <h2 class="bx-h2">Read our work first.</h2>
-      <div class="bx-notes">
+      <div class="bx-notes bx-notes-4">
         <a class="bx-notecard" href="/briefs/kulai/"><span class="bx-note-k">Free note · Kulai · Dec 2026</span><span class="bx-note-t">YTL's second Kulai landing station waits on new tenants: 2028 at the earliest</span><span class="bx-note-d">One page, two minutes &rarr;</span></a>
         <a class="bx-notecard" href="/briefs/johor/"><span class="bx-note-k">Free note · Johor · Dec 2026</span><span class="bx-note-t">Up to 1.5 GW of signed Johor data-centre power still awaits its grid works</span><span class="bx-note-d">One page, two minutes &rarr;</span></a>
+        <a class="bx-notecard" href="/briefs/batam/"><span class="bx-note-k">Free note · Batam · Dec 2026</span><span class="bx-note-t">Batam has signed about 1.1 GW of data-centre power, more than its grid supplies today</span><span class="bx-note-d">One page, two minutes &rarr;</span></a>
         <a class="bx-notecard" href="/"><span class="bx-note-k">The journal</span><span class="bx-note-t">Power for AI data centres, in seven chapters from the grid connection to the reactor</span><span class="bx-note-d">Free to read &rarr;</span></a>
       </div>
     </div>
@@ -133,4 +134,8 @@ import { SITE } from '../config';
   </section>
 
 </div>
+<style>
+  .bx-notes-4 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 860px) { .bx-notes-4 { grid-template-columns: 1fr; } }
+</style>
 </Base>
