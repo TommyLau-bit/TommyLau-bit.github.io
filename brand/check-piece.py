@@ -273,8 +273,10 @@ def check(path):
             fails.append('deep piece carries no claim: no entry in src/data/claims.ts has this id or home')
         if not deep and cat == 'Analysis' and slug not in CLAIM_IDS:
             fails.append('Analysis piece has no entry in src/data/claims.ts')
-    if field('updated') or field('updateNote'):
-        fails.append('updated/updateNote set: readers are never told a piece was updated (Tommy, 9 Nov 2026); delete both fields')
+    # Tommy, 1 Dec 2026 (Tier 2) and 2 Dec 2026 ("Yes, allow it"): `updated:` is allowed and
+    # shows as "Updated" in the byline. Still no updateNote or update line in the text.
+    if field('updateNote'):
+        fails.append('updateNote set: no update line in a piece; the only trace of an edit is the `updated:` date (Tommy, 1 Dec 2026)')
 
     # ── style
     prose = re.sub(r'<[^>]+>', '', storyline(body))

@@ -412,10 +412,10 @@ never reworded afterwards. No statuses, no reviews.
 **No numbers or company pages** (removed 6 Nov 2026). Figures live in the piece
 with their sources.
 
-**Readers are never told a piece was updated** (Tommy, 9 Nov 2026, permanent).
-No update line, no "Updated" date, no "Rebuilt" or "Revised" note anywhere on the
-site. Pieces have no `updated` or `updateNote` fields and the checker fails
-either one. Every edit, from a tidy to a new section, is simply made. The claim
+**No update notes** (Tommy, 9 Nov 2026; amended 1 Dec 2026, Tier 2). The only
+trace of an edit is the `updated:` front matter date (the last substantive change),
+shown as "Updated" in the byline. No update line, no "Rebuilt" or "Revised" note,
+no `updateNote` field; the checker fails `updateNote`. Every edit, from a tidy to a new section, is simply made. The claim
 and test in claims.ts are still never reworded.
 
 **No email sign-ups.** The site has no newsletter or sign-up form, by
