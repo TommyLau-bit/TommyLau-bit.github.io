@@ -140,10 +140,10 @@ save('rack-chart', b, H, 'Power drawn by one rack, in kilowatts. The typical rac
 
 # 7 parts: delivery times in weeks (Hitachi Energy's component page)
 b, H = hbars([
-  ('H', 'From Sweden, Oct 2026'),
-  ('Bushings, 245 to 550 kV', 'GSBK and ARF', 135, 'c-bar', '135 weeks'),
-  ('Bushings, GOH', '', 46, 'c-bar c-mute', '46'),
-  ('Bushings, GOB+ and GSA', '', 40, 'c-bar c-mute', '40'),
+  ('H', 'From Sweden, Nov 2026'),
+  ('Bushings, 245 to 550 kV', 'GSBK and ARF', 135, 'c-bar', '130 to 135'),
+  ('Bushings, GOH', '', 50, 'c-bar c-mute', '50'),
+  ('Bushings, GOB+ and GSA', '', 42, 'c-bar c-mute', '38 to 42'),
   ('Tap changers', 'on-load', 22, 'c-bar c-mute', '10 to 22'),
   ('H', 'From China, Aug 2026'),
   ('Bushings, ARF 550 kV', '', 16, 'c-bar c-alt', '16'),
@@ -151,5 +151,5 @@ b, H = hbars([
   ('H', 'In 2012'),
   ('High-voltage bushings', 'up to five months, DOE', 22, 'c-bar c-mute', 'about 22'),
 ], 156, x0=190, bh=18, gap=18, ticks=(0, 52, 104, 156), right=80, fmt=lambda t: f'{t//52} yr' if t else '0')
-save('parts-chart', b, H, 'Delivery times for transformer parts, in weeks, from Hitachi Energy\'s component page. From Ludvika, Sweden, updated 29 October 2026: high-voltage bushings of 245 to 550 kilovolts, 135 weeks; GOH bushings 46; GOB plus and GSA bushings 40; on-load tap changers 10 to 22. From Hefei, China, updated 4 August 2026: ARF 550 bushings 16 weeks; ARF 245 and 420, 14. In 2012 the US Department of Energy heard that high-voltage bushings took up to five months, about 22 weeks.')
+save('parts-chart', b, H, 'Delivery times for transformer parts, in weeks, from Hitachi Energy\'s component page. From Ludvika, Sweden, updated 16 November 2026: high-voltage bushings of 245 to 550 kilovolts, 130 to 135 weeks; GOH bushings 50; GOB plus and GSA bushings 38 to 42; on-load tap changers 10 to 22. From Hefei, China, updated 4 August 2026: ARF 550 bushings 16 weeks; ARF 245 and 420, 14. In 2012 the US Department of Energy heard that high-voltage bushings took up to five months, about 22 weeks.')
 print('charts ok')

@@ -801,7 +801,7 @@ export const CARDS: Card[] = [
      39
     ],
     "display": "34 to 39 months",
-    "basis": "Crane: from Constellation's announcement and Microsoft contract (20 September 2024) to power in the second half of 2027; my arithmetic. Palisades, further along, has no date since its fuel loading stopped.",
+    "basis": "Crane: from Constellation's announcement and Microsoft contract (20 September 2024) to power in the second half of 2027; my arithmetic. Palisades, further along, has loaded its fuel but still has no date.",
     "source": "Constellation (20 September 2024) and its FERC waiver request, docket ER26-2028 (31 March 2026, page 17: \"physically able to generate in the second half of 2027\"), as cited in the piece",
     "date": "2026-03-31"
    },
@@ -839,7 +839,7 @@ export const CARDS: Card[] = [
    "bottleneck": {
     "value": null,
     "display": "Only three candidates",
-    "basis": "Only three closed US reactors have restart applications; the grid place and repairs set each date (Palisades has none since fuel loading stopped).",
+    "basis": "Only three closed US reactors have restart applications; the grid place and repairs set each date (Palisades has loaded its fuel but has none).",
     "source": "NRC, as cited in the piece",
     "date": "2026-11-07"
    },
@@ -857,7 +857,7 @@ export const CARDS: Card[] = [
    }
   },
   "ability": "Crane costs about US$1,900 per kilowatt and runs on ordinary fuel.",
-  "weakness": "Only three restarts exist, and Palisades has no date since fuel loading stopped."
+  "weakness": "Only three restarts exist, and Palisades, with its fuel loaded, still has no date."
  },
  {
   "id": "uprate",
