@@ -100,7 +100,7 @@ save('tariff-chart', b, H, 'US Section 232 tariffs on the full value of the good
 
 # 4 prices: BLS PPI indexed to 2020 average = 100
 P = [('2020', 2020.5), ('Dec 2022', 2022.95), ('Dec 2023', 2023.95), ('Dec 2024', 2024.95), ('Dec 2025', 2025.95), ('Sep 2026', 2026.7)]
-TR = [255.3, 410.3, 425.9, 432.6, 455.9, 475.1]
+TR = [255.3, 410.3, 425.9, 432.6, 455.9, 478.3]
 SW = [219.1, 291.2, 310.4, 329.6, 369.2, 412.2]
 x0, x1, top, base = 44, 400, 24, 224
 X = lambda t: x0 + (t - 2020) / (2027 - 2020) * (x1 - x0)
@@ -108,14 +108,14 @@ Y = lambda v: base - (v - 80) / (200 - 80) * (base - top)
 o = ['<g class="c-grid">' + ''.join(f'<line x1="{x0}" y1="{Y(t):.1f}" x2="{x1}" y2="{Y(t):.1f}"/>' for t in (100, 140, 180)) + '</g>']
 o.append('<g class="c-axis">' + ''.join(f'<text x="{x0-6}" y="{Y(t)+4:.1f}" text-anchor="end">{t}</text>' for t in (100, 140, 180))
          + ''.join(f'<text x="{X(t):.1f}" y="{base+18}" text-anchor="middle">{t}</text>' for t in range(2020, 2027, 2)) + '</g>')
-for ser, cls, lab, dy in ((TR, 's1', 'Transformers, +86%', 16), (SW, 's2', 'Switchgear, +88%', -8)):
+for ser, cls, lab, dy in ((TR, 's1', 'Transformers, +87%', 16), (SW, 's2', 'Switchgear, +88%', -8)):
     pts = [(X(t), Y(v / ser[0] * 100)) for (_, t), v in zip(P, ser)]
     o.append(f'<polyline class="c-line c-{cls}" points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts) + '"/>')
     o.append(''.join(f'<circle class="c-dot c-{cls}" cx="{x:.1f}" cy="{y:.1f}" r="3"/>' for x, y in pts))
     o.append(f'<text class="c-lab c-{cls}t" x="{pts[-1][0]+8:.1f}" y="{pts[-1][1]+dy:.1f}">{lab}</text>')
 o.append(f'<line class="c-base" x1="{x0}" y1="{base}" x2="{x1}" y2="{base}"/>')
 o.append(f'<text class="c-note" x="{X(2021.2):.1f}" y="{Y(186):.1f}">2020 average = 100</text>')
-save('prices-chart', ''.join(o), base + 30, 'US producer price indexes for transformer makers and switchgear makers, indexed to their 2020 averages. Transformers: 100 in 2020, about 161 in December 2022, 167 in December 2023, 169 in December 2024, 179 in December 2025 and 186 in September 2026, up 86 per cent. Switchgear: 100, about 133, 142, 150, 169 and 188, up 88 per cent.')
+save('prices-chart', ''.join(o), base + 30, 'US producer price indexes for transformer makers and switchgear makers, indexed to their 2020 averages. Transformers: 100 in 2020, about 161 in December 2022, 167 in December 2023, 169 in December 2024, 179 in December 2025 and 187 in September 2026, up 87 per cent. Switchgear: 100, about 133, 142, 150, 169 and 188, up 88 per cent.')
 
 # 5 inside the fence: when 2026's orders ship, in the makers' own words (from today)
 WAITS = [
