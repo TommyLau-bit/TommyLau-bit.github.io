@@ -54,7 +54,7 @@ Check each against what changed; fix only what is now wrong or stale.
   piece's claim, chart or a quoted fact changes, then refresh _SEND.
 - **Scheduled emails:** Gmail in:scheduled. Any email quoting a changed fact or an old brief is fixed
   (memory: gmail-scheduled-edit for how).
-- **CV 2T:** only when a fact on it is now wrong (memory: feedback-cv-churn). Never count pieces on a CV.
+- **The CV (`Tommy_Lau_CV.pdf`):** only when a fact on it is now wrong (memory: feedback-cv-churn). Never count pieces on a CV.
 - **LinkedIn:** company page (About, specialties, the scheduled post queue) and Tommy's personal profile
   (About, Experience topic line, Featured) when chapters or topics change. Never post from the
   personal profile. Never change the profile URL.

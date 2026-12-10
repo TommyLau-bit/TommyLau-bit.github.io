@@ -2,6 +2,8 @@
 
 Read this first in every journal session, then CLAUDE.md and WRITING-FORMAT.md. Newest day on top. Rewrite START HERE at the end of each session.
 
+- **8 Dec 2026 (from the "2" job session, Tommy: "Yes, change both"). Tokyo is an unpaid 8-month internship, so never call him an Investment Analyst again.** Site About credential line now "Formerly Research Intern (Investment), Cross Labs / Cross Compass, Tokyo." (src/pages/about.astro, commit 0433bfc, live). LinkedIn Cross Labs role now "Research Intern (Investment)", type Internship (notify off). CV 2T is sha 9130f2e1. Any profile, bio or brief that describes him must use this wording.
+
 - **1 Dec 2026 (done from the "3" business session on Tommy's word: "for this run, just do it here... update the journal side").** Everything below is LIVE unless marked.
   - House design site-wide: one dark header on every page; Power and About rebuilt in the Briefs-page house style (src/styles/house.css). The Briefs side is live (BRIEFS_LIVE = true, src/pages/briefs.astro, notes in public/briefs/).
   - Power page (commit 86fb7b5): radar charts replaced by one sortable A to E scorecard (letters only, figure on hover; one orange scale), cards restyled. Grades and text unchanged. Source lines now formatted at display (srcName/srcDate in power.astro: no "as cited in the piece", "Piece" reads "Our chapter", dates written out); src/data/power.ts untouched.
@@ -41,7 +43,23 @@ Read this first in every journal session, then CLAUDE.md and WRITING-FORMAT.md. 
 3. Done: CVs updated ("grid to chip" wording; nuclear line to the depth figures); LinkedIn profile not changed.
 4. Done: article decks archived (study-decks/archive/article-decks-retired-2026-11-07/), not deleted.
 
-## START HERE (as of Mon 7 Dec 2026, ~12pm, journal run "1")
+## START HERE (as of Thu 10 Dec 2026, ~1pm, journal run "1")
+
+**ONE WEBSITE, TWO RUNS, ONE PICTURE (Tommy, 1 Dec).** "1" owns the chapters, Power, /journal/, study deck, LinkedIn; "3" owns /briefs. This run touched one chapter only, so nothing for business STATUS.
+
+**Live (commit 39e2958, deploy verified on the live page).** Scouts SCOUT-10DEC-A.md and -B.md; fact-check nuclear-for-ai.FACTCHECK-10DEC.md (independent; failed the first aria-label, fixed to its wording).
+1. **Nuclear for AI:** Centrus Investor Day 8-K (7 Dec, accession 0001628280-26-077542) published a capacity figure, so the SWU chart's "publishes no SWU figure" was stale. Caption, aria-label and sources fold now say: existing Piketon buildings can host about 3.5 million SWU a year (any mix of LEU and HALEU); 96 cascades targeted by 2033 (pulled in from 2046); first production 2029; subject to additional investments; left off the chart as a target. Twins edited: nuclear.src.md, assemble.py, charts.py (not re-run), illos/swu-chart.svg. `updated: 2026-12-10`. Checker 0 failures; no anchor lost. No HALEU line changed (no tonnage, lease or new DOE order).
+2. Nothing wrong in the other six chapters or power.ts (both scouts).
+
+**Loose ends:** nothing else quotes the old wording (briefs, study deck, Power, interview prep searched); no brief rebuild, no study-deck line to reword, no CV change, no LinkedIn post (small refresh).
+
+**Optional build-ons SKIPPED (depth over breadth), for Tommy if he wants them:** Microsoft and Data Center Coalition protests on PJM ride-through (ER27-522, 7 Dec: retrofits take years; bears on america line ~333 and claims.ts ~71 evidence watched, claim unchanged); MISO's rule exempts loads in service by 4 Dec 2026 (FERC deficiency letter ER26-3650, 1 Dec; america ~172-174); Hansard 8 Dec Johor split (22 operating, 10 building, 23 planned); Texas nuclear fund 9 Dec (Dow Long Mott up to $116m, Antares microreactor up to $7.87m).
+
+**Watch:** Siemens Energy and Siemens Gamesa now brand as Omterra (siemens-energy.com redirects); listed company still Siemens Energy AG, so no line wrong yet. ERCOT's PUC review report due out 10 Dec (to the PUC 17 Dec): america lines 68, 298, 368 say "due by 10 December" and go stale once it is out (ercot.com and PUC still 403). Texas TCEQ still the cyber-incident page; CHANGES-2DEC edits still waiting.
+
+**Not landed yet (check on the day):** Siemens Energy annual report (listed 10 Dec, not posted at check); ERCOT report (10 Dec, PUC 17 Dec); BLS November PPI (15 Dec); EL26-68 answers (21 Dec); PJM 2029/30 auction results (22 Dec; bidding 9 to 15 Dec); EIA 860M November (23 Dec); PJM final ELCC 2030/31 (Dec or Jan); Louisiana PSC Hyperion vote (Dec); NERC standards and Piketon lease aim (31 Dec); SPP comments (5 Jan 2027); MISO GRITS and PJM TO comments (15 Jan); NRC Commission meeting (none before 18 Jan); BIS rule comments (19 Jan) and licence deadline (about 17 Feb); NRC Part 57 final rule (1Q 2027); GE Vernova year-end (Jan); Centrus HALEU package SAR to NRC (Q2 2027); Standard Nuclear DOE approval, Siemens Energy Q1 FY27, Tenaga Q4 (Feb 2027); S. 5653 enrolled text. Palisades restart date and Kemmerer wording: still nothing.
+
+## Earlier START HERE (as of Mon 7 Dec 2026, ~12pm, journal run "1")
 
 **ONE WEBSITE, TWO RUNS, ONE PICTURE (Tommy, 1 Dec).** The journal ("1") and the business ("3") share thephysicallayer.fyi. Whichever run changes the site writes it here AND in ~/Desktop/business/STATUS.md. Owners: "1" the chapters, Power, /journal/, study deck, LinkedIn; "3" /briefs, /briefs/request/, public/briefs/; shared: header, house.css, home, About, privacy, sign-up box. (This run touched one chapter only, so nothing for business STATUS.)
 
