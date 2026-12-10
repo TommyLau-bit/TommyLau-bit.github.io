@@ -72,7 +72,7 @@ b, H = hbars([
   ('Urenco, Eunice', 'new plant, from 2032', 2.1, 'c-bar c-alt', '2.1m'),
   ('Orano, Oak Ridge', 'initial, early 2030s', 4.0, 'c-bar c-alt', '4.0m'),
 ], 5, ticks=(0, 1, 2, 3, 4, 5), right=110)
-save('swu-chart', b, H, 'Millions of separative work units. In 2025 American reactor owners bought 3.28 million from Russia, 26 per cent of 12.71 million, and 2.93 million, 23 per cent, from American plants. New capacity a year: Urenco\'s Eunice expansion 0.7 million by spring 2027; Urenco\'s new plant 2.1 million from 2032; Orano at Oak Ridge 4.0 million initially in the early 2030s. Centrus\'s Piketon expansion starts in 2029 with no capacity figure published.')
+save('swu-chart', b, H, 'Millions of separative work units. In 2025 American reactor owners bought 3.28 million from Russia, 26 per cent of 12.71 million, and 2.93 million, 23 per cent, from American plants. New capacity a year: Urenco\'s Eunice expansion 0.7 million by spring 2027; Urenco\'s new plant 2.1 million from 2032; Orano at Oak Ridge 4.0 million initially in the early 2030s. Centrus says its existing Piketon buildings can host about 3.5 million and targets 96 cascades by 2033, first production in 2029, subject to further investment, so it is not shown.')
 
 # 5 the ladder: what reaches the grid, by date
 b, H = hbars([
