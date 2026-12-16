@@ -100,8 +100,8 @@ save('tariff-chart', b, H, 'US Section 232 tariffs on the full value of the good
 
 # 4 prices: BLS PPI indexed to 2020 average = 100
 P = [('2020', 2020.5), ('Dec 2022', 2022.95), ('Dec 2023', 2023.95), ('Dec 2024', 2024.95), ('Dec 2025', 2025.95), ('Sep 2026', 2026.7)]
-TR = [255.3, 410.3, 425.9, 432.6, 455.9, 478.3]
-SW = [219.1, 291.2, 310.4, 329.6, 369.2, 412.2]
+TR = [255.3, 410.3, 425.9, 432.6, 455.9, 477.8]
+SW = [219.1, 291.2, 310.4, 329.6, 369.2, 412.1]
 x0, x1, top, base = 44, 400, 24, 224
 X = lambda t: x0 + (t - 2020) / (2027 - 2020) * (x1 - x0)
 Y = lambda v: base - (v - 80) / (200 - 80) * (base - top)
@@ -140,10 +140,10 @@ save('rack-chart', b, H, 'Power drawn by one rack, in kilowatts. The typical rac
 
 # 7 parts: delivery times in weeks (Hitachi Energy's component page)
 b, H = hbars([
-  ('H', 'From Sweden, Nov 2026'),
-  ('Bushings, 245 to 550 kV', 'GSBK and ARF', 135, 'c-bar', '130 to 135'),
+  ('H', 'From Sweden, Dec 2026'),
+  ('Bushings, 245 to 550 kV', 'GSBK and ARF', 110, 'c-bar', '110'),
   ('Bushings, GOH', '', 50, 'c-bar c-mute', '50'),
-  ('Bushings, GOB+ and GSA', '', 42, 'c-bar c-mute', '38 to 42'),
+  ('Bushings, GOB+ and GSA', '', 42, 'c-bar c-mute', '37 to 42'),
   ('Tap changers', 'on-load', 22, 'c-bar c-mute', '10 to 22'),
   ('H', 'From China, Aug 2026'),
   ('Bushings, ARF 550 kV', '', 16, 'c-bar c-alt', '16'),
@@ -151,5 +151,5 @@ b, H = hbars([
   ('H', 'In 2012'),
   ('High-voltage bushings', 'up to five months, DOE', 22, 'c-bar c-mute', 'about 22'),
 ], 156, x0=190, bh=18, gap=18, ticks=(0, 52, 104, 156), right=80, fmt=lambda t: f'{t//52} yr' if t else '0')
-save('parts-chart', b, H, 'Delivery times for transformer parts, in weeks, from Hitachi Energy\'s component page. From Ludvika, Sweden, updated 16 November 2026: high-voltage bushings of 245 to 550 kilovolts, 130 to 135 weeks; GOH bushings 50; GOB plus and GSA bushings 38 to 42; on-load tap changers 10 to 22. From Hefei, China, updated 4 August 2026: ARF 550 bushings 16 weeks; ARF 245 and 420, 14. In 2012 the US Department of Energy heard that high-voltage bushings took up to five months, about 22 weeks.')
+save('parts-chart', b, H, 'Delivery times for transformer parts, in weeks, from Hitachi Energy\'s component page. From Ludvika, Sweden, updated 10 December 2026: high-voltage bushings of 245 to 550 kilovolts, 110 weeks; GOH bushings 50; GOB plus and GSA bushings 37 to 42; on-load tap changers 10 to 22. From Hefei, China, updated 4 August 2026: ARF 550 bushings 16 weeks; ARF 245 and 420, 14. In 2012 the US Department of Energy heard that high-voltage bushings took up to five months, about 22 weeks.')
 print('charts ok')

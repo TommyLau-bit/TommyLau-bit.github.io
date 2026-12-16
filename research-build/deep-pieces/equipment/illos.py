@@ -114,7 +114,7 @@ a(f'<line class="i-thin" x1="{tx+tw}" y1="{ty+40}" x2="{tx+tw+76}" y2="{ty+40}"/
 # callouts on the right
 cxl = 690
 notes = [
-  (ty - 100, tx + 300 + 16, 'Bushings', 'carry each line through the lid;', 'some now wait 135 weeks from Sweden', True),
+  (ty - 100, tx + 300 + 16, 'Bushings', 'carry each line through the lid;', 'some now wait 110 weeks from Sweden', True),
   (ty + 46, cx0 + cw - 2, 'Core', 'grain-oriented steel, stacked by hand;', 'about a quarter of the cost; one US mill', True),
   (ty + 126, cx0 + cw - 2 - 14, 'Windings', 'copper coils wrapped in paper;', 'about a quarter of the cost', False),
   (ty + 196, tx + tw - 10, 'Tank and oil', 'oil insulates and carries heat', 'out to the radiators and fans', False),
@@ -128,5 +128,5 @@ a(f'<line class="i-lead" x1="{tx-23}" y1="{ty+150}" x2="{tx-23}" y2="{ty+162}"/>
 # bottom strip
 yb = gy + 46
 a(f'<text class="i-t" x="40" y="{yb}">A large unit weighs about 100 to 400 tons</text><text class="i-n" x="40" y="{yb+18}">most railcars carry about 100; it travels drained, without its bushings, and is rebuilt on site</text>')
-save('transformer', W, yb + 30, ''.join(o), 'A large power transformer cut open, simplified, not to scale. A steel tank full of insulating oil holds a core of grain-oriented electrical steel, stacked by hand, with three limbs. Copper windings wrapped in paper sit on each limb. The core steel and the copper each make up about a quarter of the cost, and America has one mill that makes the steel. Tall insulated bushings carry each line through the lid; some now take 135 weeks from Hitachi Energy\'s Swedish plant. A tap changer on the side adjusts the ratio of turns, quoted at 10 to 22 weeks. Radiators on the other side shed the oil\'s heat. A large unit weighs about 100 to 400 tons, while most railcars carry about 100, so it travels drained and stripped and is rebuilt on site.')
+save('transformer', W, yb + 30, ''.join(o), 'A large power transformer cut open, simplified, not to scale. A steel tank full of insulating oil holds a core of grain-oriented electrical steel, stacked by hand, with three limbs. Copper windings wrapped in paper sit on each limb. The core steel and the copper each make up about a quarter of the cost, and America has one mill that makes the steel. Tall insulated bushings carry each line through the lid; some now take 110 weeks from Hitachi Energy\'s Swedish plant. A tap changer on the side adjusts the ratio of turns, quoted at 10 to 22 weeks. Radiators on the other side shed the oil\'s heat. A large unit weighs about 100 to 400 tons, while most railcars carry about 100, so it travels drained and stripped and is rebuilt on site.')
 print('illos ok')
