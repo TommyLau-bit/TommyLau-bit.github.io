@@ -43,7 +43,24 @@ Read this first in every journal session, then CLAUDE.md and WRITING-FORMAT.md. 
 3. Done: CVs updated ("grid to chip" wording; nuclear line to the depth figures); LinkedIn profile not changed.
 4. Done: article decks archived (study-decks/archive/article-decks-retired-2026-11-07/), not deleted.
 
-## START HERE (as of Thu 10 Dec 2026, ~1pm, journal run "1")
+## START HERE (as of Wed 16 Dec 2026, ~12pm, journal run "1")
+
+**ONE WEBSITE, TWO RUNS, ONE PICTURE (Tommy, 1 Dec).** "1" owns the chapters, Power, /journal/, study deck, LinkedIn; "3" owns /briefs. Two chapters touched, nothing for business STATUS.
+
+**Live (commit 5c64795, deploy verified on both live pages).** Scouts SCOUT-16DEC-A.md and -B.md; writer logs and independent fact-checks in america-rations-the-plug.CHANGES-16DEC.md and the-equipment-queue.CHANGES-16DEC.md (both PASS, one wording fix each).
+1. **America rations the plug:** ERCOT's Batch Zero audit landed 10 Dec (read from Wayback copies of ERCOT's own files; ercot.com still 403): 234 of 252 unconnected loads kept, 18 struck out (11,237 MW); study resumes January; no date to reopen approvals to energise. The three "due by 10 December" lines replaced; readings line now "ERCOT reopening the gate"; source linked. Three small trims to stay under 3,600 words. Twin plug.src.md edited. claims.ts watch item "(due by 10 December 2026)" left: still true, claims never reworded.
+2. **The equipment queue:** BLS revised September transformer PPI (15 Dec) to 477.8, year to September 8.4% (was 478.3, 8.6%); switchgear 412.1. Hitachi Energy Ludvika page (10 Dec): GSBK and ARF bushings 110 weeks, down from 130 to 135; GOB+ 37. Text, both charts, the transformer illustration and the fold updated; Siemens Energy Annual Report 2026 checked, figures unchanged. Twins (equipment.src.md, charts.py, illos.py, assemble.py, illos/*.svg) edited and regenerated; SVGs match the live inline charts.
+3. Nothing wrong in Johor, building your own power, solar, nuclear, microreactors or power.ts (both scouts).
+
+**Loose ends done:** email briefs America and Equipment rebuilt (one page each) and copied to _SEND; study deck reference lines 73 (Texas audit) and 107 (8.4%) reworded, Tommy to paste into OneNote; no CV, Power, LinkedIn page or post change (small refresh); 33 scheduled emails are bump chases with no journal facts; mini post M12 (ERCOT "due by 10 December") already went out 24 Nov.
+
+**Recheck 17 Dec:** Louisiana PSC vote on the second Hyperion agreement, docket U-37882, agenda 16 Dec 9am Central (Ex. 7, settlement). building-your-own-power lines 223 ("vote is set for December 2026"), 236 ("vote pending") and 345: if approved, add the date; if deferred, line 223 is wrong. PUCT open meeting 17 Dec on ERCOT's study schedule (america "ERCOT named no date to reopen the gate" goes stale once a date is set).
+
+**Watch:** Siemens Energy rebrand to Omterra (listed company still Siemens Energy AG). Duane Arnold: NRC final EA and FONSI 14 Dec (91 FR 82288), no restart date, nothing wrong. PJM backstop order ER26-3380 under appeal (DC and Sixth Circuits), no line affected. S. 5653: congress.gov shows it only referred to committee; drop "enrolled text" from the watch list unless it moves. tceq.texas.gov back up, still no primary that the permit pause ended (CHANGES-2DEC edits still waiting).
+
+**Not landed yet (check on the day):** Louisiana PSC Hyperion vote and PUCT open meeting (17 Dec check); EL26-68 answers (21 Dec); PJM 2029/30 auction results (22 Dec); EIA 860M November (23 Dec); PJM final ELCC 2030/31 (Dec or Jan); NERC standards and Piketon lease aim (31 Dec); SPP comments (5 Jan 2027); MISO GRITS and PJM TO comments (15 Jan); NRC Commission meeting (none before 18 Jan); BIS rule comments (19 Jan) and licence deadline (about 17 Feb); NRC Part 57 final rule (1Q 2027); GE Vernova year-end (Jan); Centrus HALEU package SAR to NRC (Q2 2027); Standard Nuclear DOE approval, Siemens Energy Q1 FY27, Tenaga Q4 (Feb 2027). Palisades restart date and Kemmerer wording: still nothing.
+
+## Earlier START HERE (as of Thu 10 Dec 2026, ~1pm, journal run "1")
 
 **ONE WEBSITE, TWO RUNS, ONE PICTURE (Tommy, 1 Dec).** "1" owns the chapters, Power, /journal/, study deck, LinkedIn; "3" owns /briefs. This run touched one chapter only, so nothing for business STATUS.
 
