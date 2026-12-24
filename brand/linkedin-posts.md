@@ -951,3 +951,33 @@ Rules are now written almost everywhere. No data centre runs on one yet. That is
 Chapter 2, America rations the plug: https://thephysicallayer.fyi/journal/america-rations-the-plug/
 
 #Grid #DataCentres #EnergyInfrastructure
+
+---
+
+## 67 · Update: America rations the plug, PJM's fourth cap and the new federal law (update live 24 Dec 2026; LinkedIn Mon 28 Dec, 11:30, scheduled, verified in the scheduled list 24 Dec)
+
+$337.83 per megawatt per day. That is the price Vistra, a power station owner, reported from December's PJM auction, which pays power stations to stand ready in 2029/30. PJM runs the grid from Chicago to Virginia.
+
+It is the most the auction may pay, and the price has now sat at its cap four times running. Every customer on the grid shares that bill, data centre or not.
+
+On 3 December a federal law changed part of the picture. The extra cost of serving a newly connected data centre may no longer be charged to customers that are not data centres. Sites already connected are outside it, and it does not mention PJM's auction.
+
+Chapter 2, America rations the plug: https://thephysicallayer.fyi/journal/america-rations-the-plug/
+
+#Grid #DataCentres #EnergyInfrastructure
+
+---
+
+## 68 · Update: Nuclear for AI, Amazon buys Beaver Valley's power (update live 24 Dec 2026; LinkedIn Wed 30 Dec, 11:30, scheduled, verified in the scheduled list 24 Dec)
+
+Amazon has signed for 1,872 megawatts of nuclear power for 20 years. All of it comes from reactors that already exist.
+
+The plant is Vistra's Beaver Valley in Pennsylvania. Supply starts in January 2027 and reaches the full amount by January 2029.
+
+The same announcement covered new reactors on the same site: twelve small units from X-energy, 960 megawatts in all. Amazon is funding their development, and would buy the power only if they prove feasible.
+
+By my count, binding deals for AI on existing American reactors now cover about 11,750 megawatts. The one binding contract on a new reactor is for up to 50.
+
+Chapter 6, Nuclear for AI: https://thephysicallayer.fyi/journal/nuclear-for-ai/
+
+#Nuclear #DataCentres #EnergyInfrastructure

@@ -69,7 +69,7 @@ o.append(f'<line class="c-base" x1="{x0}" y1="{base}" x2="{x1}" y2="{base}"/>')
 o.append(f'<text class="c-note" x="{x0}" y="{base+58}">Dashed line: 1,500 MW, the size my test says must not recur in 2028</text>')
 save('events-chart', ''.join(o), base + 66, 'Bar chart of data centre load in PJM that switched to backup power after a fault the grid cleared normally, in megawatts. 10 July 2024: about 1,500, after six dips in 82 seconds. 17 February 2025: about 1,800, after four dips. 22 July 2026: about 3,900, in two waves, about 2,900 and then about 1,000 a minute later. For scale, the new plant and enlarged plants cleared in PJM\'s 2028/29 capacity auction: 525. A dashed line at 1,500 megawatts marks the size my test says must not recur in 2028.')
 
-# 3 PJM's capacity auction, with the December cap and the uncapped price
+# 3 PJM's capacity auction, with the uncapped price
 o = []
 x0, x1, base, top = 60, 540, 270, 40
 maxv = 600
@@ -78,7 +78,7 @@ o.append('<g class="c-grid">' + ''.join(f'<line x1="{x0}" y1="{Y(t):.1f}" x2="{x
 o.append('<g class="c-axis">' + ''.join(f'<text x="{x0-8}" y="{Y(t)+4:.1f}" text-anchor="end">${t}</text>' for t in (0, 200, 400, 600)) + '</g>')
 A = [('2024/25', 28.92, 'c-bar c-mute', '$28.92', ''), ('2025/26', 269.92, 'c-bar c-mute', '$269.92', ''),
      ('2026/27', 329.17, 'c-bar', '$329.17', 'cap'), ('2027/28', 333.44, 'c-bar', '$333.44', 'cap'),
-     ('2028/29', 325.00, 'c-bar', '$325', 'cap'), ('2029/30', 337.83, None, 'cap $337.83', 'December')]
+     ('2028/29', 325.00, 'c-bar', '$325', 'cap'), ('2029/30', 337.83, 'c-bar', '$337.83', 'cap')]
 for i, (yr, v, cls, vt, note) in enumerate(A):
     cx = 95 + i * 80
     if cls:
@@ -92,7 +92,7 @@ cx = 95 + 4 * 80
 o.append(f'<rect class="c-bar c-mute" x="{cx-26}" y="{Y(554.72):.1f}" width="52" height="{Y(325)-Y(554.72):.1f}" rx="2" style="opacity:.35"/>')
 o.append(f'<text class="c-note" x="{cx-34}" y="{Y(554.72)+4:.1f}" text-anchor="end">$554.72 without the cap, reported</text>')
 o.append(f'<line class="c-base" x1="{x0}" y1="{base}" x2="{x1}" y2="{base}"/>')
-save('auction-chart', ''.join(o), base + 44, 'Bar chart of PJM capacity auction prices in dollars per megawatt-day, by delivery year: 28.92 for 2024/25; 269.92 for 2025/26; then the cap three times running, 329.17 for 2026/27, 333.44 for 2027/28 and 325 for 2028/29. Without the cap the 2028/29 auction would have cleared at about 554.72, as reported from PJM. The auction for 2029/30, held in December 2026, has a cap of 337.83.')
+save('auction-chart', ''.join(o), base + 44, 'Bar chart of PJM capacity auction prices in dollars per megawatt-day, by delivery year: 28.92 for 2024/25; 269.92 for 2025/26; then the cap four times running, 329.17 for 2026/27, 333.44 for 2027/28, 325 for 2028/29 and 337.83 for 2029/30. Without the cap the 2028/29 auction would have cleared at about 554.72, as reported from PJM.')
 
 # 4 PJM's wholesale cost per MWh, first half 2025 against first half 2026, by part
 tot26, tot25 = 114.50, 76.16
@@ -132,15 +132,15 @@ save('dominion-chart', b, H + 4, 'Bar chart of Dominion Energy\'s data centre co
 
 # 6 the operators: contracted against active
 b, H = hbars([
-  ('H', 'CoreWeave, 30 June 2026'),
-  ('Contracted', 'signed power', 3.7, 'c-bar c-mute', '3.7 GW'),
-  ('Active', 'chips drawing power', 1.5, 'c-bar', '1.5 GW'),
+  ('H', 'CoreWeave, 30 Sept 2026'),
+  ('Contracted', 'signed power', 4.6, 'c-bar c-mute', 'over 4.6 GW'),
+  ('Active', 'chips drawing power', 1.7, 'c-bar', 'over 1.7 GW'),
   ('H', 'Nebius'),
   ('Contracted', 'end 2026 target', 5.0, 'c-bar c-mute', '5 GW'),
-  ('Connected', 'end 2026 guide', (0.8, 1.0), 'c-bar c-alt', '0.8 to 1 GW'),
+  ('Connected', 'end 2026, August guide', (0.8, 1.0), 'c-bar c-alt', '0.8 to 1 GW'),
   ('Active', 'end 2025, latest', 0.17, 'c-bar', 'about 0.17 GW'),
 ], 5.5, x0=200, ticks=(0, 1, 2, 3, 4, 5), right=90, y=40)
-save('operators-chart', b, H + 4, 'Bar chart in gigawatts. CoreWeave at 30 June 2026: 3.7 contracted, 1.5 active. Nebius: 5 contracted, its target for the end of 2026; 0.8 to 1 connected, its guide for the end of 2026; about 0.17 active at the end of 2025, its latest active figure.')
+save('operators-chart', b, H + 4, 'Bar chart in gigawatts. CoreWeave at 30 September 2026: more than 4.6 contracted, more than 1.7 active. Nebius: 5 contracted, its target for the end of 2026; 0.8 to 1 connected, its August guide for the end of 2026; about 0.17 active at the end of 2025, its latest active figure.')
 
 # 7 Duke: how much new load fits if it accepts cuts
 b, H = hbars([

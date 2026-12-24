@@ -43,7 +43,33 @@ Read this first in every journal session, then CLAUDE.md and WRITING-FORMAT.md. 
 3. Done: CVs updated ("grid to chip" wording; nuclear line to the depth figures); LinkedIn profile not changed.
 4. Done: article decks archived (study-decks/archive/article-decks-retired-2026-11-07/), not deleted.
 
-## START HERE (as of Wed 16 Dec 2026, ~12pm, journal run "1")
+## START HERE (as of Thu 24 Dec 2026, ~12pm, journal run "1")
+
+**ONE WEBSITE, TWO RUNS, ONE PICTURE (Tommy, 1 Dec).** "1" owns the chapters, Power, /journal/, study deck, LinkedIn; "3" owns /briefs. No shared page touched, nothing for business STATUS.
+
+**Live (commits 15ac88e and 4a05e55, deploys verified).** Scouts SCOUT-24DEC-A.md and -B.md; briefs BRIEF-24DEC.md and BRIEF-FACTCHECK-24DEC.md; per-chapter logs *.CHANGES-24DEC.md. Separate writer and fact-checker for five chapters; Solar got wording only.
+1. **Nuclear:** Vistra and Amazon, 1,872 MW from Beaver Valley for 20 years (8-K, 21 Dec); binding deals now nine, 11,752 MW ("about 11,750"); chart redrawn to 12,500. Pilot reactors critical in summer: five, not four (was wrong before this run).
+2. **Building your own power:** Louisiana PSC approved the second Hyperion agreement 4 to 1 on 16 Dec (U-37882, minutes); EIA-860M November.
+3. **Microreactors:** Kaleidos critical with its full fuel load (DOE, 16 Dec); Valar's Ward 250 reached full power (100 kW of heat) in July and made electricity (DOE slides). power.ts capacity-factor basis and one ELCC basis reworded; no grade moved, SCORECARD_UPDATED not bumped.
+4. **America:** PJM at its cap four times running ($337.83 for 2029/30, from the Vistra, Constellation and NRG 8-Ks); Public Law 119-155 s.2107 on who may be charged; Abilene fully delivered (Oracle, 14 Dec); CoreWeave and Nebius Q3. All "ERCOT named no date" wording removed, nothing new asserted.
+5. **Equipment:** Hitachi Ludvika page of 18 Dec, tap changers 8 to 22 weeks; bushings still 110.
+6. **Solar:** July's auction is no longer called the last one; one broken sentence mended. `updated:` not bumped.
+
+**HELD, needs Tommy's OK (auto mode blocked the first America writer, "Unauthorized Access"; the likely cause is reading archived copies of pages the sites refuse to serve).** Scout A had already read these in Wayback copies; none is on the site from this run:
+- PJM's own 2029/30 report: 16,313 MW short (July 6,831), reserve margin 8.0% against 20.4%, 1,344 MW of new plant, resource mix. The full Solar draft (updates/solar-and-batteries.md) is written on it and NOT fact-checked.
+- ERCOT's 17 Dec deck: energisation resumes for base-load sites only; study report 8 Oct 2027; final plan 6 Mar 2028.
+- FERC EL25-49-003 (17 Dec, co-location rehearing): blocked, unread. Bears on nuclear lines ~154 and 158 and america's EL25-49 citations.
+Exact lines and wording: "Held" in america-rations-the-plug.CHANGES-24DEC.md. Way out: Tommy OKs archived copies, or opens the pages himself and saves the PDFs.
+
+**CORRECTION to the 16 Dec note:** the permitting law DID pass, as H.R. 2347 (Public Law 119-155, signed 3 Dec 2026), not S. 5653.
+
+**For Tommy to know (claims untouched):** (a) microreactors claim says the first to run at power will serve military and government sites; Ward 250 ran first, on a Utah state site, for its builder's own demonstration. Neither break test is met. (b) America claim needs two of seven grids by end 2027; ERCOT's schedule ends March 2028, so Texas is unlikely to count.
+
+**Loose ends done:** briefs Nuclear, Microreactors and America rebuilt (one page each), _SEND refreshed. Study deck reworded (PJM four times, new law, 11,750, Radiant critical), PDF rebuilt; Tommy to reword his OneNote lines. LinkedIn: posts 67 (Mon 28 Dec) and 68 (Wed 30 Dec), 11:30, scheduled and verified; mini post M38 (30 Dec, 8:30) corrected. CV: nothing wrong. Scheduled emails: bump chases plus two first emails, none quoting a changed fact (first 50 of about 61 read as snippets). Twins synced; plug.src.md still carries some 7 November wording and longer text, so never rebuild America from it. Not changed: CAREER_RECORD.md still says about 9,880 MW (lines 129, 235, 327, 759, 762).
+
+**Not landed yet (check on the day):** NERC standards and Piketon lease aim (31 Dec); SPP comments (5 Jan 2027); MISO GRITS and PJM TO comments (15 Jan); BIS rule comments (19 Jan); EIA-860M (25 Jan); Louisiana PSC (27 Jan; private networks rule R-37905 aimed at March); ERCOT withdrawal deadline (29 Jan); GE Vernova year-end (Jan); Standard Nuclear DOE approval, Siemens Energy Q1 FY27, Tenaga Q4 (Feb); BIS licence deadline (about 17 Feb); FERC backstop suspension ends (28 Feb); Palisades contract deadline (1 Mar); FERC data-centre transmission rule (3 Mar, my count); Crane NRC target (4 Mar); NRC Part 57 (1Q 2027); PJM final ELCC 2030/31; EL26-68 answers (due 21 Dec, FERC blocked, unchecked); Texas TCEQ pause end (still no primary; CHANGES-2DEC edits wait); December Hansard. PJM backstop refiling date: america says 29 October, PJM's report says 9 November, unresolved.
+
+## Earlier START HERE (as of Wed 16 Dec 2026, ~12pm, journal run "1")
 
 **ONE WEBSITE, TWO RUNS, ONE PICTURE (Tommy, 1 Dec).** "1" owns the chapters, Power, /journal/, study deck, LinkedIn; "3" owns /briefs. Two chapters touched, nothing for business STATUS.
 

@@ -472,12 +472,12 @@ Source in the piece: "The chip licence follows the hall's address, and its ceili
 
 ---
 
-## M38 · Wed 30 Dec 2026 08:30 SGT · america-rations-the-plug · The last megawatt sets everyone's price · SCHEDULED (verified 6 Nov)
-PJM, which runs the grid from Chicago to Virginia, pays power stations to stand ready for future years, and the last megawatt needed sets the price for all. That price has sat at the cap for three auctions running.
+## M38 · Wed 30 Dec 2026 08:30 SGT · america-rations-the-plug · The last megawatt sets everyone's price · SCHEDULED (text corrected on LinkedIn 24 Dec for the 2029/30 result, verified)
+PJM, which runs the grid from Chicago to Virginia, pays power stations to stand ready for future years, and the last megawatt needed sets the price for all. That price has sat at the cap for four auctions running.
 
-For 2024/25 it was $28.92 per megawatt a day. For 2028/29 it was $325, the cap.
+For 2024/25 it was $28.92 per megawatt a day. For 2029/30 it was $337.83, the cap.
 
-It works like a hotel on a sold-out weekend: the last room booked sets the rate every guest pays. PJM's independent market monitor attributes $6.3 billion, 38.2% of the latest auction, to data centre load. Households in its 13 states and Washington DC share the bill.
+It works like a hotel on a sold-out weekend: the last room booked sets the rate every guest pays. PJM's independent market monitor attributes $6.3 billion, 38.2% of July's auction for 2028/29, to data centre load. Households in its 13 states and Washington DC share the bill.
 
 #Grid #DataCentres #Energy
 Source in the piece: "Households pay for the power stations the rationing does not build"; PJM auction reports (30 July 2024 to 14 July 2026) and Monitoring Analytics (27 July 2026).
