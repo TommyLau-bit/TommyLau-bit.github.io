@@ -42,3 +42,16 @@ Item: PJM 2029/30 Base Residual Auction. Copy only; src/ not touched. No charts 
 
 ## LinkedIn
 None: a results refresh, not a substantial update.
+
+## Second fact-check (24 Dec, archived PJM and ERCOT copies approved by Tommy)
+Separate checker, from PJM's auction report and release (22 Dec 2026).
+
+| Item | Result | Source |
+|---|---|---|
+| $337.83, every zone; 131,466, 142,399 and 16,313 MW | PASS | report pp. 3, 4, 8 |
+| "More than double" July's gap | PASS: 16,313.3 / 6,831.3 = 2.4 | report p. 3 |
+| Gas 45.4%, nuclear 21.0%, coal 18.1%, solar 1.2%, base 147,064 MW | PASS, recomputed | report p. 12, Table 6 |
+| "Driven primarily by data centres, and shrinking supply" | PASS | release |
+| July's 2028/29 auction never called latest | PASS | whole piece |
+| 30-word opening sentence of the auction paragraph | FIXED: split in two | house style |
+| Claims on record | PASS, unchanged | diff |

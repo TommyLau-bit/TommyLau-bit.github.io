@@ -120,3 +120,21 @@ Not checked: figures carried over unchanged from ercot.com, ferc.gov and pjm.com
 Twin edits list: every line number confirmed. Add:
 - plug.src.md 69 ("by August single figures had reached the last gate"); assemble.py 11 (Texas chart title, "had cleared 6.6 by August").
 - plug.src.md 357 needs no "last auction" fix, only the July 2028/29 label. 275 keeps its 19 GW line.
+
+## Second fact-check (24 Dec, archived PJM and ERCOT copies approved by Tommy)
+Separate checker. Sources: PJM 2029/2030 auction report and release (22 Dec), ERCOT deck (17 Dec). Read as extracted text; the PDF pages could not be rendered here.
+
+| Item | Result | Source |
+|---|---|---|
+| $337.83 in every zone; $16.2bn; 16,313 MW short against 6,831; floor $181.91; 131,466.2 and 142,399.1 MW | PASS | report pp. 3 to 5, 8 |
+| "Most zones" at $594.48 | FIXED: PJM's own word, but the 10 Mid-Atlantic areas ($674.08) and ComEd ($892.16) are 11 of the 17 modelled and 55% of cleared megawatts. Text, caption and aria-label now say some zones were higher | report pp. 8, 17 |
+| "New, enlarged or reopened" | FIXED to "new and enlarged": 1,028.4 + 315.3 = 1,343.7, so nothing reactivated is in it | report p. 9 |
+| Causes of the shortfall | FIXED: "its reasons included". PJM also names its cap, less demand response and lower ratings; now in the fold. "Mainly from data centres" PASS ("primarily but not entirely") | release; report p. 3 |
+| Base load "running already or well advanced" | FIXED to "mostly": 24.5 GW is energised, but 3.1 GW is in on the Permian plan and 1.2 GW on net metering | deck slide 5 |
+| Resumption | FIXED: "resumed approvals", not "switching sites on"; base loads must still meet the conditions | deck slide 7 |
+| 107.3 GW wait for the study due 8 October 2027 | PASS; it assumes contested cases settle by 31 March 2027 (fold) | deck slide 9 |
+| "Put about 205 GW in its first batch study" | FIXED: "provisionally counted ... as eligible" | the piece's own fold |
+| "While it audited every request" | FIXED: "the batch"; 110 energised loads needed no verification | deck slide 3 |
+| Texas "too late to count" | PASS as inference: 15 such loads are in the studied group, commitment deadline 7 December 2027. Shortened | deck slides 5, 9 |
+| Chart | PASS: 594.48 tops at 42.1; rendered, no overlap | render |
+| Claims on record; words | PASS: unchanged; within 3,600 | diff, checker |
