@@ -23,6 +23,12 @@ his explicit word.
 - Use one writer agent per chapter with new material (brief: research-build/deep-pieces/updates/BRIEF-10NOV.md,
   dated afresh), then one INDEPENDENT fact-check agent per draft (BRIEF-FACTCHECK-10NOV.md).
   Never let the writer check its own work.
+- **When an official site refuses us** (Tommy, 24 Dec 2026): try the official site first. If it blocks or
+  will not load, do not look for a way round it. Hold the item, give Tommy the link so he can open it and save
+  the PDF, and carry on with the rest. Use an archived copy (Wayback) only if he OKs it for that named
+  document; an OK for one document or site never covers another. Say in the evidence notes that an archived
+  copy was read, and check it against the original when that can be opened. Put this rule in every
+  scout, writer and fact-checker brief.
 
 ## 2. Improve and build on
 

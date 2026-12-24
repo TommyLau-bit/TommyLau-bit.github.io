@@ -60,6 +60,8 @@ Read this first in every journal session, then CLAUDE.md and WRITING-FORMAT.md. 
 - **Solar:** 2029/30 result in text, fold and sources; solar about 1% of 147,064 MW secured.
 - Also done: America brief rebuilt (one page) and _SEND refreshed, study deck and PDF, both twins.
 
+**Also OK'd by Tommy (24 Dec):** the EIA-860M November figures (own power) and Ward 250's full-power slides (microreactors), both read from archived copies, stay live. For everything else the rule is now in THE_JOURNAL_RUN.md section 1: official site first; if it refuses, give Tommy the link; an archived copy only with his OK for that document. Compare all four with the originals when they can be opened.
+
 **Still open:**
 - FERC EL25-49-003 (17 Dec, co-location rehearing): FERC's site blocks us, unread. Bears on nuclear lines ~154 and 158 and america's EL25-49 citations. Tommy would have to open it himself.
 - PJM's report dates 197 FERC 61,019 as 7 October; america says 9 October (as the order's file name does).
