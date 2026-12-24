@@ -144,12 +144,12 @@ b, H = hbars([
   ('Bushings, 245 to 550 kV', 'GSBK and ARF', 110, 'c-bar', '110'),
   ('Bushings, GOH', '', 50, 'c-bar c-mute', '50'),
   ('Bushings, GOB+ and GSA', '', 42, 'c-bar c-mute', '37 to 42'),
-  ('Tap changers', 'on-load', 22, 'c-bar c-mute', '10 to 22'),
+  ('Tap changers', 'on-load', 22, 'c-bar c-mute', '8 to 22'),
   ('H', 'From China, Aug 2026'),
   ('Bushings, ARF 550 kV', '', 16, 'c-bar c-alt', '16'),
   ('Bushings, ARF 245, 420', '', 14, 'c-bar c-alt', '14'),
   ('H', 'In 2012'),
   ('High-voltage bushings', 'up to five months, DOE', 22, 'c-bar c-mute', 'about 22'),
 ], 156, x0=190, bh=18, gap=18, ticks=(0, 52, 104, 156), right=80, fmt=lambda t: f'{t//52} yr' if t else '0')
-save('parts-chart', b, H, 'Delivery times for transformer parts, in weeks, from Hitachi Energy\'s component page. From Ludvika, Sweden, updated 10 December 2026: high-voltage bushings of 245 to 550 kilovolts, 110 weeks; GOH bushings 50; GOB plus and GSA bushings 37 to 42; on-load tap changers 10 to 22. From Hefei, China, updated 4 August 2026: ARF 550 bushings 16 weeks; ARF 245 and 420, 14. In 2012 the US Department of Energy heard that high-voltage bushings took up to five months, about 22 weeks.')
+save('parts-chart', b, H, 'Delivery times for transformer parts, in weeks, from Hitachi Energy\'s component page. From Ludvika, Sweden, updated 18 December 2026: high-voltage bushings of 245 to 550 kilovolts, 110 weeks; GOH bushings 50; GOB plus and GSA bushings 37 to 42; on-load tap changers 8 to 22. From Hefei, China, updated 4 August 2026: ARF 550 bushings 16 weeks; ARF 245 and 420, 14. In 2012 the US Department of Energy heard that high-voltage bushings took up to five months, about 22 weeks.')
 print('charts ok')

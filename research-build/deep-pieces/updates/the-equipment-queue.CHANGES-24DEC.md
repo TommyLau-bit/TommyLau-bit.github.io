@@ -27,10 +27,24 @@ https://www.hitachienergy.com/us/en/products-and-solutions/insulation-and-compon
 - illos/transformer.svg and illos/parts-chart.svg: rerun illos.py and charts.py. Tested in a scratch copy: with these edits both scripts reproduce the copy's two SVGs exactly.
 
 ## What else quotes the changed facts
-None found by text search of power.ts, bottom-lines.ts, the study deck, linkedin-posts.md, linkedin-mini-posts.md and the jobs briefs folder (text files only; PDF text not searched). claims.ts mentions Ludvika bushings (140 weeks, a claim's watch list), not tap changers; left alone.
+- ~/Desktop/jobs/research coverage/briefs/2026-11-08_EquipmentQueue_Brief.pdf: "on 10 December 2026 Hitachi Energy quoted 110 weeks for high-voltage bushings from Ludvika, Sweden". Still true; only the date is older. No tap changer figure.
+- Nothing in power.ts, bottom-lines.ts, the study deck, linkedin-posts.md, linkedin-mini-posts.md or the other six briefs.
+- claims.ts mentions Ludvika bushings (140 weeks, a claim's watch list), not tap changers; left alone.
 
 ## Not landed yet
 None for this item.
 
 ## LinkedIn
 Not substantial; no post.
+
+## Fact-check (24 Dec)
+Source for every item: Hitachi Energy component delivery page (URL above), fetched directly 24 Dec 2026.
+- Ludvika date, "Updated as of Dec 18, 2026" (L52, L260, L265 aria, L266, L394, L425): PASS.
+- Tap changers 8 to 22 weeks (UB and VUBB 8, UZ 22; UCC/UCD on request) in L51 aria and label, L260, L265 aria and bar label, L394: PASS.
+- Unchanged figures in the edited lines: GSBK and ARF 245 to 550 110; GOH 50; GOB+ 37; GSA 42; Hefei 4 Aug 2026, ARF 245 and 420 14, ARF 550 16: PASS.
+- L394 fold "GOE 25": FIXED to "GOE 25 (60 for GOE up to 2550)". The page gives 60 weeks for GOE up to 2550; the live text left it out.
+- Chart bars, 290 px for 156 weeks: 22 weeks = 40.9 px, 110 = 204.5, 50 = 92.9, 42 = 78.1, 16 = 29.7, 14 = 26.0: PASS. Both SVGs rendered with the site CSS and looked at: PASS.
+- Nothing else in the piece still carries 10 December or 10 to 22: PASS. Sources line and front matter: PASS.
+- Twin edits: applied in a scratch copy; every string occurs once on its line, and the scripts reproduce both changed SVGs, both captions and the fold exactly (the fold once the edit below is made): PASS. The sources line takes its date edit but already differed from the piece elsewhere. ONE MORE NEEDED: equipment.src.md L389 "GOE 25;" to "GOE 25 (60 for GOE up to 2550);".
+- Older twin gap, not from this run: illos/years-chart.svg and charts.py still show Siemens Energy at about 4 (June 2026); the live piece has about 3.7 (September 2026). Do not rebuild the piece from the twin until that is fixed.
+- Checker after the fix: 0 failures, the same 2 warnings. Diff regenerated.
