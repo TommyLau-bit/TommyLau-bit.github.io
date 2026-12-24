@@ -79,6 +79,8 @@ o.append('<g class="c-axis">' + ''.join(f'<text x="{x0-8}" y="{Y(t)+4:.1f}" text
 A = [('2024/25', 28.92, 'c-bar c-mute', '$28.92', ''), ('2025/26', 269.92, 'c-bar c-mute', '$269.92', ''),
      ('2026/27', 329.17, 'c-bar', '$329.17', 'cap'), ('2027/28', 333.44, 'c-bar', '$333.44', 'cap'),
      ('2028/29', 325.00, 'c-bar', '$325', 'cap'), ('2029/30', 337.83, 'c-bar', '$337.83', 'cap')]
+for cx, v, r in ((95 + 4 * 80, 554.72, 325), (95 + 5 * 80, 594.48, 337.83)):  # pale bars first, labels stay crisp
+    o.append(f'<rect class="c-bar c-mute" x="{cx-26}" y="{Y(v):.1f}" width="52" height="{Y(r)-Y(v):.1f}" rx="2" style="opacity:.35"/>')
 for i, (yr, v, cls, vt, note) in enumerate(A):
     cx = 95 + i * 80
     if cls:
@@ -88,11 +90,11 @@ for i, (yr, v, cls, vt, note) in enumerate(A):
     o.append(f'<text class="c-lab c-s2t" x="{cx}" y="{Y(v)-8:.1f}" text-anchor="middle">{vt}</text>')
     o.append(f'<text class="c-box-t" x="{cx}" y="{base+18}" text-anchor="middle">{yr}</text>')
     if note: o.append(f'<text class="c-note" x="{cx}" y="{base+33}" text-anchor="middle">{note}</text>')
-cx = 95 + 4 * 80
-o.append(f'<rect class="c-bar c-mute" x="{cx-26}" y="{Y(554.72):.1f}" width="52" height="{Y(325)-Y(554.72):.1f}" rx="2" style="opacity:.35"/>')
-o.append(f'<text class="c-note" x="{cx-34}" y="{Y(554.72)+4:.1f}" text-anchor="end">$554.72 without the cap, reported</text>')
+for cx, v in ((95 + 4 * 80, 554.72), (95 + 5 * 80, 594.48)):
+    o.append(f'<text class="c-note" x="{cx}" y="{36 if v > 560 else 52}" text-anchor="middle">${v}</text>')
+o.append(f'<text class="c-note" x="381" y="61.4" text-anchor="end">Without the cap, PJM\'s estimate</text>')
 o.append(f'<line class="c-base" x1="{x0}" y1="{base}" x2="{x1}" y2="{base}"/>')
-save('auction-chart', ''.join(o), base + 44, 'Bar chart of PJM capacity auction prices in dollars per megawatt-day, by delivery year: 28.92 for 2024/25; 269.92 for 2025/26; then the cap four times running, 329.17 for 2026/27, 333.44 for 2027/28, 325 for 2028/29 and 337.83 for 2029/30. Without the cap the 2028/29 auction would have cleared at about 554.72, as reported from PJM.')
+save('auction-chart', ''.join(o), base + 44, 'Bar chart of PJM capacity auction prices in dollars per megawatt-day, by delivery year: 28.92 for 2024/25; 269.92 for 2025/26; then the cap four times running, 329.17 for 2026/27, 333.44 for 2027/28, 325 for 2028/29 and 337.83 for 2029/30. PJM\'s simulation without the cap gives 554.72 for 2028/29 and 594.48 for 2029/30, with some zones higher.')
 
 # 4 PJM's wholesale cost per MWh, first half 2025 against first half 2026, by part
 tot26, tot25 = 114.50, 76.16
