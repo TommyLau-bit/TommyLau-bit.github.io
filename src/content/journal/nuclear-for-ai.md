@@ -242,7 +242,7 @@ One more limit applies to both lanes: the shipping container. The standard packa
 
 ## So what reaches the grid by 2030?
 
-Mostly old reactors. On the companies' own dates, about 2,250 MW of restarts and roughly 1,640 MW of AI-funded uprates should arrive in steps from 2027 to 2034, all on ordinary fuel. New reactors on HALEU add at most 470 MW by the end of 2030, if every one runs to schedule.
+Mostly old reactors. On the companies' own dates, about 2,250 MW of restarts and roughly 1,640 MW of AI-funded uprates should arrive in steps from 2027 to 2034, all on ordinary fuel. New reactors on HALEU add at most 470 MW by the end of 2030, if all run to schedule.
 
 <figure class="chart">
 <p class="chart-title">Restarts on ordinary fuel arrive first; uprates follow in steps to 2034; HALEU reactors offer little by 2030</p>
@@ -251,7 +251,7 @@ Mostly old reactors. On the companies' own dates, about 2,250 MW of restarts and
 <figcaption>Owner and developer releases and filings to 6 November 2026. Uprate megawatts are my sum of five AI-funded deals. Darlington, 300 MW on ordinary fuel in Canada, is left out because the claim tests American grids.</figcaption>
 </figure>
 
-The comparison counts capacity, not energy, and it ranks which lane delivers at scale, not which sends the first megawatt-hour. A small HALEU reactor could switch on before every restart and the claim would still stand, because the test is 100 MW. So Aurora, at up to 75 MW, cannot break it alone, but Kemmerer 1 would, and so would Aurora and Hermes 2 together. So the claim is a bet that Kemmerer misses 2030 and that Hermes 2, with no named fuel and a permit too small for its contract, does too.
+The comparison ranks which lane delivers at scale, not which sends the first megawatt-hour. A small HALEU reactor could switch on before every restart and the claim would stand: the test is 100 MW. So Aurora, at up to 75 MW, cannot break it alone; Kemmerer 1 would, and so would Aurora and Hermes 2 together. So the claim is a bet that Kemmerer misses 2030 and that Hermes 2, with no named fuel and a permit too small for its contract, does too.
 
 ## So who holds the scarce thing, and what should an investor watch?
 
@@ -267,7 +267,7 @@ Two tests break the claim. If reactors fuelled with HALEU together send electric
 
 Some events would move me before either test. Centrus contracting its 12 tonne a year build-out with firm customers, or ASP Isotopes enriching its first uranium-235, would start a commercial HALEU supply. So would a large Energy Department HALEU allocation beyond first cores. And a second restart stalling as Palisades has would weaken the first limb.
 
-Three things would not move me. More signings with new reactor developers: a framework or option is not a delivery contract. More criticalities: a zero-power physics test proves a reactor, not a fuel supply. And Darlington: it burns ordinary fuel, and if it runs on time it supports the claim.
+Three things would not move me. More signings with new reactor developers: a framework or option is not a delivery contract. More criticalities: a zero-power test proves a reactor, not a fuel supply. And Darlington, which burns ordinary fuel.
 
 <details class="claims-record">
 <summary>The claims on record, word for word</summary>

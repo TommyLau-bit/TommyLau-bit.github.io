@@ -243,7 +243,7 @@ Mostly old reactors. On the companies' own dates, about 2,250 MW of restarts and
 
 Set the projects side by side and the pattern is the claim. Crane in 2027, Duane Arnold by early 2029 and Palisades whenever its reactor is ready all reuse sites, licences and fuel. Uprates arrive outage by outage from 2028 to 2034. Oklo's 75 MW is due in 2028 to 2029 on government stock, Kemmerer's 345 MW and Hermes 2's 50 MW in 2030. Darlington, on ordinary fuel, is in Canada and due at the end of 2030.
 
-These are plans, and plans slip. The comparison counts capacity, not energy, and the dates differ in firmness: Palisades has none, and the uprates stretch past 2030. What the figures rank is which lane can deliver first, not how much power each will produce.
+These are plans, and plans slip. The comparison counts capacity, not energy, and the dates differ in firmness: Palisades has none, and the uprates stretch past 2030. What the figures rank is which lane delivers at scale, not which sends the first megawatt-hour. A small HALEU reactor could switch on before every restart and the claim would stand: the test is 100 MW.
 
 The HALEU test is narrower than it looks, and I should say so. Aurora's 75 MW alone cannot break it, because its first core is government stock. Kemmerer 1 on its own would, and so would Aurora and Hermes 2 together. So the claim is a bet that Kemmerer misses 2030 and that Hermes 2, with no named fuel and a permit too small for its contract, does too.
 
