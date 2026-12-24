@@ -251,7 +251,7 @@ Mostly old reactors. On the companies' own dates, about 2,250 MW of restarts and
 <figcaption>Owner and developer releases and filings to 6 November 2026. Uprate megawatts are my sum of five AI-funded deals. Darlington, 300 MW on ordinary fuel in Canada, is left out because the claim tests American grids.</figcaption>
 </figure>
 
-The comparison counts capacity, not energy; it ranks which lane delivers first. The HALEU test is narrower than it looks: Aurora, at up to 75 MW, cannot break it alone, but Kemmerer 1 would, and so would Aurora and Hermes 2 together. So the claim is a bet that Kemmerer misses 2030 and that Hermes 2, with no named fuel and a permit too small for its contract, does too.
+The comparison counts capacity, not energy, and it ranks which lane delivers at scale, not which sends the first megawatt-hour. A small HALEU reactor could switch on before every restart and the claim would still stand, because the test is 100 MW. So Aurora, at up to 75 MW, cannot break it alone, but Kemmerer 1 would, and so would Aurora and Hermes 2 together. So the claim is a bet that Kemmerer misses 2030 and that Hermes 2, with no named fuel and a permit too small for its contract, does too.
 
 ## So who holds the scarce thing, and what should an investor watch?
 
