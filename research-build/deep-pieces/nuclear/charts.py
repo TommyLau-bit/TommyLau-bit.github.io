@@ -40,15 +40,15 @@ save('cf-chart', b, H, 'Capacity factor in 2025, the share of the year\'s possib
 # 2 deals
 b, H = hbars([
   ('H', 'Binding contracts'),
-  ('Existing reactors', '8 deals, incl. their uprates', 9880, 'c-bar', '9,880 MW'),
+  ('Existing reactors', '9 deals, incl. their uprates', 11752, 'c-bar', '11,752 MW'),
   ('New reactors', 'Hermes 2, for Google via TVA', 50, 'c-bar c-alt', 'up to 50 MW'),
   ('H', 'Not contracts to buy power'),
   ('TerraPower, for Meta', 'two units funded; rights to six more', 690, 'c-bar c-mute', 'up to 690 MW'),
   ('Oklo, for Meta', 'prepayment framework', 1200, 'c-bar c-mute', 'up to 1,200 MW'),
   ('Kairos, for Google', 'framework, by 2035', 500, 'c-bar c-mute', '500 MW'),
   ('X-energy, for Amazon', 'target, by 2039', 5000, 'c-bar c-mute', 'more than 5,000 MW'),
-], 10000, ticks=(0, 2500, 5000, 7500, 10000), right=40)
-save('deals-chart', b, H, 'Megawatts in nuclear deals for AI in America. Binding power purchase agreements on existing reactors and their uprates: 9,880 MW across eight deals. Binding contract on a new reactor: up to 50 MW, Hermes 2. Not contracts to buy power: TerraPower for Meta, two units up to 690 MW funded with rights to six more; Oklo for Meta, a prepayment framework for up to 1,200 MW; Kairos for Google, a 500 MW framework by 2035; X-energy for Amazon, a target of more than 5,000 MW by 2039.')
+], 12500, ticks=(0, 2500, 5000, 7500, 10000, 12500), right=80)
+save('deals-chart', b, H, 'Megawatts in nuclear deals for AI in America. Binding power purchase agreements on existing reactors and their uprates: 11,752 MW across nine deals. Binding contract on a new reactor: up to 50 MW, Hermes 2. Not contracts to buy power: TerraPower for Meta, two units up to 690 MW funded with rights to six more; Oklo for Meta, a prepayment framework for up to 1,200 MW; Kairos for Google, a 500 MW framework by 2035; X-energy for Amazon, a target of more than 5,000 MW by 2039.')
 
 # 3 cost per kW
 b, H = hbars([

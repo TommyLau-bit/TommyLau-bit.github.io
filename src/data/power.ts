@@ -1020,7 +1020,7 @@ export const CARDS: Card[] = [
     "display": "HALEU (~19.75%)",
     "basis": "Kemmerer 1, Aurora and Hermes 2 all burn high-assay low-enriched uranium."
    },
-   "elcc": {"value": 96, "display": "PJM ELCC 96% (nuclear class)", "short": "96% firm (nuclear class)", "basis": "PJM rates nuclear as one class; applied here to new reactors, none of which has yet run.", "source": "PJM, ELCC Class Ratings for the 2029/2030 Base Residual Auction", "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/29-30-bra-elcc-class-ratings.pdf", "date": "2026-08-07"}
+   "elcc": {"value": 96, "display": "PJM ELCC 96% (nuclear class)", "short": "96% firm (nuclear class)", "basis": "PJM rates nuclear as one class; applied here to new reactors, none of which has yet run on a grid.", "source": "PJM, ELCC Class Ratings for the 2029/2030 Base Residual Auction", "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/29-30-bra-elcc-class-ratings.pdf", "date": "2026-08-07"}
   },
   "ability": "Kemmerer 1 won its construction permit about 23 months after applying.",
   "weakness": "Needs HALEU: over 40 tonnes by 2030, against about 21 expected by 2028."
@@ -1066,7 +1066,7 @@ export const CARDS: Card[] = [
    "costPerKW": {"value": [10825, 23592], "display": "US$10,825 to 23,592/kW (INL estimate)", "short": "US$10,800 to 23,600/kW (estimate)", "basis": "INL's overnight capital cost for its 20 MWth liquid-metal reference microreactor: US$23,592/kWe first of a kind, US$10,825/kWe mass-produced at ten a year. The design gives 6.2 MWe; the cost excludes fuel. A study estimate, not a vendor price; none has been built.", "source": "Idaho National Laboratory, MR Cost Basis Work Scope, 2025 Microreactor Program Review", "url": "https://gain.inl.gov/content/uploads/4/2025/03/02-Abdalla-Abou-Jaoude-MR-Cost-Basis-Work-Scope_2025-MRP-Review.pdf", "date": "2025-03"},
    "capacityFactor": {
     "display": "n/a",
-    "basis": "No microreactor has run at power or sold electricity.",
+    "basis": "No microreactor sells electricity or runs on a grid, so there is no operating record to rate. One small test unit, Valar Atomics' Ward 250 in Utah, reached full power (100 kW of heat) and made electricity in July 2026, the Energy Department says.",
     "value": null
    },
    "fuelDays": {
