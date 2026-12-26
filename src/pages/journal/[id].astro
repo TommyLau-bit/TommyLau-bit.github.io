@@ -7,7 +7,6 @@ import { claimOf, claimsHomedAt } from '../../data/claims';
 import { layerOf, chapterOf, CHAPTERS } from '../../data/stack';
 import { JOURNAL_PHOTOS, LICENCE_URL } from '../../data/journal-photos';
 import { BOTTOM_LINES } from '../../data/bottom-lines';
-import SignUp from '../../components/SignUp.astro';
 export async function getStaticPaths() {
   // drafts render in `astro dev` only, so a draft can be read before it publishes; never in a build
   const posts = await getCollection('journal', ({ data }) => !data.draft || import.meta.env.DEV);
@@ -103,7 +102,6 @@ const articleLd = {
       </nav>
     )}
 
-    <SignUp force={import.meta.env.DEV || import.meta.env.PUBLIC_SIGNUP_PREVIEW === "1"} />
 
     <footer class="article-foot">
       Written by {SITE.author}. If you think the argument is wrong, I would genuinely like to hear it: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.

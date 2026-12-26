@@ -1,5 +1,7 @@
 # The Physical Layer
 
+**Briefs side closed (Tommy, 27 Dec 2026).** The paid briefs, the request form and the email sign-up are off the site for good; old /briefs URLs land on the homepage. **The house design stays exactly as it is** ("I really like it"): dark header, cream pages, orange accent, src/styles/ untouched. Never redesign it unasked.
+
 **★ JOURNAL ONLY (Tommy, 6 Nov 2026 ~17:30, permanent until he says otherwise).** After the Max Hopkins (CLSA) call: the pieces are good but Tommy could not back them up, and 33 notes was far too many. The site is the journal, the Power roster and About only (Power added by Tommy, 11 Nov 2026: one page of player cards for every way to power an AI data centre, five ratings each worked out from a sourced number; data in src/data/power.ts). The Research page, the paper book and all initiation notes and models are OFF the site (source, PDFs and models archived in research-build/archive/research-page-2026-11-06/; old /research, /calls and /companies URLs land on the homepage). Pieces carry no "Research notes" section and no note links. Both scheduled tasks (`physical-layer-book-daily`, `journal-daily-scan`) are DISABLED: nothing is published, drafted onto the site or scheduled without Tommy. Depth over breadth: Tommy must be able to defend every piece from his own head; never add a page, note or feature he has not asked for. One sector (Tommy, 9 Nov 2026): the journal covers power for AI data centres only, told as one story in seven chapters (Tommy, 9 Nov 2026 evening): Johor, America, the equipment queue, building your own power, solar and batteries, nuclear, microreactors, from the grid connection to the reactor. Powering the rack and Heat and water were removed (archived in research-build/archive/rack-and-heat-pieces-2026-11-09/, URLs redirect home); the orbit piece was removed everywhere (archived in research-build/archive/orbit-piece-2026-11-09/), and a new piece must sit on that chain. Never state a count of pieces on the CVs, which change only when the work does. Company notes never return to the site (Tommy, 8 Nov 2026): the site is the mechanism only; company studies Tommy writes himself (BWXT first) go to the jobs folder, never here. Show output only, never how the site is run.
 
 
@@ -149,7 +151,8 @@ The checker fails a piece missing from the map, or an Analysis piece missing
 from `claims.ts`. See WRITING-FORMAT.md §6a.
 
 **No email sign-ups.** Tommy has decided against a newsletter or sign-up form
-anywhere on the site. Do not add one or suggest one. Readers follow via the
+anywhere on the site. Do not add one or suggest one. (The Substack box of
+1 to 27 December 2026 was removed with the paid Briefs side.) Readers follow via the
 LinkedIn company page and RSS.
 
 ## Before every publish

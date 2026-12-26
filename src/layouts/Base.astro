@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import '../styles/redesign.css';
 import '../styles/house.css';
-import { SITE, BRIEFS_LIVE } from '../config';
+import { SITE } from '../config';
 interface Props { title?: string; description?: string; canonical?: string; type?: 'website' | 'article'; wide?: boolean; image?: string; schema?: Record<string, unknown>; }
 const { title, description = SITE.description, canonical, type = 'website', wide = false, image = '/og-horizon-2.png', schema } = Astro.props;
 // Structured data for search engines (schema.org). Pages may pass their own; every page also names the publisher.
@@ -58,7 +58,6 @@ const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'pa
         <nav class="site-nav">
           <a href="/" aria-current={cur('/')}>Journal</a>
           <a href="/power/" aria-current={cur('/power')}>Power</a>
-{BRIEFS_LIVE && <a href="/briefs/" aria-current={cur('/briefs')}>Briefs</a>}
           <a href="/about/" aria-current={cur('/about')}>About</a>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
             <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -75,7 +74,6 @@ const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'pa
       <nav class="site-nav" aria-label="Main, while scrolling">
         <a href="/" aria-current={cur('/')}>Journal</a>
         <a href="/power/" aria-current={cur('/power')}>Power</a>
-{BRIEFS_LIVE && <a href="/briefs/" aria-current={cur('/briefs')}>Briefs</a>}
         <a href="/about/" aria-current={cur('/about')}>About</a>
       </nav>
     </div>
@@ -84,7 +82,7 @@ const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'pa
   <footer class="site-foot">
     <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;width:100%">
       <span>© {new Date().getFullYear()} {SITE.author}. Personal research, not investment advice.</span>
-      <span>{BRIEFS_LIVE && <><a href="/briefs/">Briefs</a> · </>}<a href="/journal/">All chapters</a> · <a href="/rss.xml">RSS</a> · <a href={`mailto:${SITE.email}`}>Email</a> · <a href="/privacy/">Privacy</a></span>
+      <span><a href="/journal/">All chapters</a> · <a href="/rss.xml">RSS</a> · <a href={`mailto:${SITE.email}`}>Email</a> · <a href="/privacy/">Privacy</a></span>
     </div>
   </footer>
   <script is:inline>

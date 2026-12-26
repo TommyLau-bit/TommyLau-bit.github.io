@@ -15,6 +15,14 @@ const REDIRECTS = {
   // /map/ is not here: src/pages/map.astro redirects it with its #layer kept.
   '/start': '/',
   // /journal/ is the full chapter list since 1 Dec 2026 (src/pages/journal/index.astro)
+  // the paid Briefs side was closed (Tommy, 27 Dec 2026); old links from emails land on the homepage
+  '/briefs': '/',
+  '/briefs/request': '/',
+  '/briefs/request/thanks': '/',
+  '/briefs/kulai': '/',
+  '/briefs/johor': '/',
+  '/briefs/batam': '/',
+  '/briefs/sample': '/',
   // the orbit piece was removed when the site narrowed to power for AI data centres (Tommy, 9 Nov 2026)
   '/journal/data-centres-in-space': '/',
   '/journal/powering-the-rack': '/',
@@ -119,8 +127,6 @@ export default defineConfig({
   redirects: REDIRECTS,
   integrations: [sitemap({
     filter: (page) => !page.includes('/topics/') && !isStub(page),
-    // the Briefs note pages are static files in public/, so list them by hand
-    customPages: ['kulai', 'johor', 'sample'].map((p) => `${SITE.url}/briefs/${p}/`),
   })],
   markdown: { shikiConfig: { theme: 'github-light' } },
 });

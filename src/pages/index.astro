@@ -3,10 +3,8 @@ import Base from '../layouts/Base.astro';
 import Descent from '../components/Descent.astro';
 import { getCollection } from 'astro:content';
 import { CHAPTERS, layerOf } from '../data/stack';
-import { BRIEFS_LIVE } from '../config';
 import { BOTTOM_LINES } from '../data/bottom-lines';
 import { readingTime } from '../utils';
-import SignUp from '../components/SignUp.astro';
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const all = await getCollection('journal', ({ data }) => !data.draft);
 const byId = Object.fromEntries(all.map((p) => [p.id, p]));
@@ -28,7 +26,7 @@ const other = all.filter((p) => !mapped.has(p.id)).sort((a, b) => b.data.date.va
       <p class="front-line">Power for AI data centres</p>
       <h1 class="front-name">The Physical <span>Layer</span></h1>
       <p class="front-lead">AI's limit is power. Demand has outrun the grid, and every way around it has its own queue: the equipment makers, the turbine makers, the winter night and the reactors' fuel. This journal follows that one problem in seven chapters, from the grid connection to the reactor, from primary sources.</p>
-      <p class="front-btns"><a class="btn btn--solid" href="#chapters">Read the journal</a>{BRIEFS_LIVE ? <a class="btn btn--line" href="/briefs/">Commissioned briefs</a> : <a class="btn btn--line" href="#descent">Follow the power</a>}</p>
+      <p class="front-btns"><a class="btn btn--solid" href="#chapters">Read the journal</a><a class="btn btn--line" href="#descent">Follow the power</a></p>
     </div>
   </section>
 
@@ -62,12 +60,11 @@ const other = all.filter((p) => !mapped.has(p.id)).sort((a, b) => b.data.date.va
 
   <section class="home-more" aria-label="More from The Physical Layer">
     <h2 class="home-list-h">Also here</h2>
-    <div class="bx-notes">
+    <div class="bx-notes" style="margin-bottom:2.5rem">
       <a class="bx-notecard" href="/power/"><span class="bx-note-k">Scorecard</span><span class="bx-note-t">Every way to power an AI data centre, graded A to E</span><span class="bx-note-d">Thirteen options, five ratings, every grade from one sourced number.</span></a>
-      {BRIEFS_LIVE && <a class="bx-notecard" href="/briefs/"><span class="bx-note-k">Briefs</span><span class="bx-note-t">Fixed-price research on data-centre power in Johor</span><span class="bx-note-d">One question answered in writing, price agreed before we start.</span></a>}
+      <a class="bx-notecard" href="/journal/"><span class="bx-note-k">Journal</span><span class="bx-note-t">All seven chapters, and where to start</span><span class="bx-note-d">In reading order, with dates and reading times.</span></a>
       <a class="bx-notecard" href="/about/"><span class="bx-note-k">About</span><span class="bx-note-t">What we do and how we work</span><span class="bx-note-d">Primary sources, plain English, and what would change the view.</span></a>
     </div>
-    <SignUp />
   </section>
 
   <p class="home-walk" id="descent-intro">Or follow the power, stop by stop.</p>

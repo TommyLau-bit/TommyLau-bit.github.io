@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, BRIEFS_LIVE } from '../config';
+import { SITE } from '../config';
 import { CHAPTERS } from '../data/stack';
 // House design, 1 Dec 2026 (Tommy: About to the same standard as the home and Briefs pages). Rewritten 1 Dec on his brief: what we do, what we hope to do, the team, his stats only.
 ---
@@ -13,7 +13,7 @@ import { CHAPTERS } from '../data/stack';
         <p class="bx-kick">About this journal</p>
         <h1 class="bx-h1">The power underneath AI, <span>from primary sources.</span></h1>
         <p class="bx-lead">Most writing about AI is about models and chips. This journal covers one thing underneath them: power for AI data centres. It follows one question in seven chapters, from the grid connection through the transformers, the turbines, solar and batteries to the reactors, and asks at each step what decides whether the power arrives on time.</p>
-        <p class="bx-btns"><a class="btn btn--solid" href="/#chapters">Read the journal &rarr;</a><a class="btn btn--line" href="/power/">The power roster</a>{BRIEFS_LIVE && <a class="btn btn--line" href="/briefs/">Commissioned briefs</a>}</p>
+        <p class="bx-btns"><a class="btn btn--solid" href="/#chapters">Read the journal &rarr;</a><a class="btn btn--line" href="/power/">The power roster</a></p>
       </div>
       <ul class="bx-stats">
         <li><span class="bx-stat-k">The story</span><span class="bx-stat-v">7</span><span class="bx-stat-d">chapters, from the grid connection to the reactor</span></li>
@@ -30,8 +30,8 @@ import { CHAPTERS } from '../data/stack';
       <h2 class="bx-h2">We explain what decides when a data centre switches on.</h2>
       <p class="bx-p">AI is limited less by chips than by power: the grid connection, the transformers, the turbines and the reactors. That layer is where the physics is slow, the data is public, and the constraint is real. It is also the part almost nobody explains in plain language.</p>
       <div class="ab-two">
-        <a class="ab-out" href="/#chapters"><span class="ab-out-k">Free</span><span class="ab-out-t">The journal</span><span class="ab-out-d">Seven chapters that follow the power from the grid to the reactor. Plain English first, then a section for investors with the numbers.</span><span class="ab-out-l">Read the journal &rarr;</span></a>
-        {BRIEFS_LIVE && <a class="ab-out" href="/briefs/"><span class="ab-out-k">Paid</span><span class="ab-out-t">Briefs</span><span class="ab-out-d">A fixed-price written answer to one company's question about data-centre power in Johor. From RM2,500, price agreed before we start.</span><span class="ab-out-l">See the briefs &rarr;</span></a>}
+        <a class="ab-out" href="/#chapters"><span class="ab-out-k">Seven chapters</span><span class="ab-out-t">The journal</span><span class="ab-out-d">Follow the power from the grid to the reactor. Plain English first, then a section for investors with the numbers.</span><span class="ab-out-l">Read the journal &rarr;</span></a>
+        <a class="ab-out" href="/power/"><span class="ab-out-k">Scorecard</span><span class="ab-out-t">The power roster</span><span class="ab-out-d">Every way to power an AI data centre, graded A to E. Thirteen options, five ratings, every grade from one sourced number.</span><span class="ab-out-l">See the roster &rarr;</span></a>
       </div>
     </div>
   </section>
@@ -70,13 +70,13 @@ import { CHAPTERS } from '../data/stack';
         <p class="ab-cred">MEng Civil Engineering, UCL. Formerly Research Intern (Investment), Cross Labs / Cross Compass, Tokyo. Based in Malaysia.</p>
       </div>
       <aside class="bx-spec">
-        <p class="bx-spec-k">The firm</p>
+        <p class="bx-spec-k">The journal</p>
         <dl>
           <div><dt>Founded</dt><dd>2026</dd></div>
           <div><dt>Based</dt><dd>Malaysia</dd></div>
-          <div><dt>Covers</dt><dd>Power for AI data centres; briefs on Johor</dd></div>
-          <div><dt>Work</dt><dd>A free journal and fixed-price briefs</dd></div>
-          <div><dt>Independence</dt><dd>Paid only by clients who commission a brief. No one pays to appear in the journal.</dd></div>
+          <div><dt>Covers</dt><dd>Power for AI data centres</dd></div>
+          <div><dt>Price</dt><dd>Free to read, all of it</dd></div>
+          <div><dt>Independence</dt><dd>No one pays to appear in the journal.</dd></div>
         </dl>
       </aside>
     </div>
